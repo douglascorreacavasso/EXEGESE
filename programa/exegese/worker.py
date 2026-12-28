@@ -6,6 +6,7 @@ from pathlib import Path
 from .core import Interpreter,ClarificationRequired,available
 from .learning import LearningInterpreter
 from .sequence import preview
+from .dag import preview_dag
 from .protocolo import canonical,digest,validate
 from .wire import MAX_WIRE,load,response
 
@@ -18,6 +19,8 @@ def handle(req,config):
     try:
         if op=="catalog" and a=={}:
             return response(req,"ok",{"catalog":available(m,config["catalog"])})
+        if op=="translate" and set(a)=={"mode","steps"} and a["mode"]=="dag":
+            return response(req,"ok",{"commands":preview_dag(m,a["steps"],executor_catalog=config["catalog"])})
         if op=="translate" and set(a)=={"mode","task_ids","instruction"} and a["mode"]=="sequence":
             return response(req,"ok",{"commands":preview(m,a["task_ids"],a["instruction"],executor_catalog=config["catalog"])})
         if op!="translate" or set(a)!={"task_id","instruction","depends_on"} or not isinstance(a["depends_on"],list):

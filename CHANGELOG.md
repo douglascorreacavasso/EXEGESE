@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.1.0-d7.candidate.1 — 28/12/2026
+
+- Prévia integral de DAG declarativo com 1–16 passos, bifurcação, verificação de ciclo e autorização. Gramática de contagem de palavras; integração com gate ÍMPETO.
+- 21 novos testes + 140 regressões: 161/161.
+- Word D7 e fontes DOT versionados, D6 preservado.
+
 ## 0.1.0-d6.candidate.1 — 28/12/2026
 
 - Gramática de contagem de linhas e prévia de sequência explícita com 2 a 8 cláusulas; validação integral, cadeia de dependências e nenhum despacho implícito.

@@ -300,3 +300,21 @@ flowchart TD
 
 
 [Documento Word com desenhos D6](ARQUITETURA-D6.docx); fontes [componentes](diagramas/D6-componentes.dot) e [fluxo](diagramas/D6-fluxo.dot). [Perfil](../contratos/PERFIL-D6.md).
+
+## D7 — mudanças de arquitetura
+
+Prévia integral de DAG declarativo com 1–16 passos, bifurcação, verificação de ciclo e autorização. Gramática de contagem de palavras; integração com gate ÍMPETO.
+
+```mermaid
+flowchart TD
+ A[Passos explícitos autorizados] --> B[Interpretar cada cláusula]
+ B --> C{Todos válidos?}
+ C -->|Não| N[Recusar prévia]
+ C -->|Sim| D[IDs e dependências existentes]
+ D --> E{DAG acíclico?}
+ E -->|Não| N
+ E -->|Sim| F[Devolver prévia tipada]
+ F --> G[ÍMPETO: gate de aprovação]
+```
+
+[Word](ARQUITETURA-D7.docx), fontes [componentes](diagramas/D7-componentes.dot), [fluxograma](diagramas/D7-fluxo.dot) e [perfil](../contratos/PERFIL-D7.md).

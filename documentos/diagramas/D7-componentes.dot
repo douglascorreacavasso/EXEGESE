@@ -1,0 +1,8 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.13",nodesep="0.28",ranksep="0.32",fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",fillcolor="#EAF2F5",color="#476675",fontname="DejaVu Sans",fontsize=12,margin="0.14,0.08"];
+edge [color="#476675",fontname="DejaVu Sans",fontsize=10,arrowsize=.7];
+
+  i[label="ÍMPETO\npassos declarados"]; op[label="Operador\nensino explícito",fillcolor="#FFF0D1"]; mem[label="SQLite aliases",shape=cylinder]; x[label="EXEGESE\ngramática e catálogo",fillcolor="#D9EFE0"]; dag[label="dag.py / sequence.py\nprévia integral"]; store[label="SQLite interpretações",shape=cylinder]; gate[label="ÍMPETO\ngate de critérios e aprovação"]; e[label="Executor\npolítica independente"];
+  {rank=same;i;op} op->mem;mem->x[label="alias"];i->dag[label="proposta"];dag->x[label="cada passo"];i->x[label="ação"];x->store[label="tradução normal"];x->gate[label="prévia"];gate->i[label="DAG autorizado",constraint=false];x->e[label="comando via ÍMPETO"];
+}

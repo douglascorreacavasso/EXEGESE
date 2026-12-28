@@ -1,6 +1,6 @@
 # EXEGESE — Interpretador Universal de Comandos
 
-**Versão candidata:** 0.1.0-d6.candidate.1 · 28/12/2026  
+**Versão candidata:** 0.1.0-d7.candidate.1 · 28/12/2026  
 **Direção:** Douglas Corrêa Cavasso  
 **Estado:** quinto piloto funcional em Linux, aprendizado especializado e processos separados; não homologado.
 
@@ -9,9 +9,9 @@ EXEGESE transforma intenções humanas, solicitações do BIM e tarefas do ÍMPE
 - [Arquitetura e requisitos](documentos/ARQUITETURA.md)
 - [Plano e testes](documentos/PLANO-DE-DESENVOLVIMENTO.md)
 - [Integração entre os três programas](documentos/INTEGRACAO-TRIADE.md)
-- [Arquitetura e diagramas em Word](documentos/ARQUITETURA-D6.docx)
-- [Perfil de execução D6](contratos/PERFIL-D6.md)
-- [Evidência de testes D6](documentos/VERIFICACAO-D6.md)
+- [Arquitetura e diagramas em Word](documentos/ARQUITETURA-D7.docx)
+- [Perfil de execução D7](contratos/PERFIL-D7.md)
+- [Evidência de testes D7](documentos/VERIFICACAO-D7.md)
 - [Perfil de execução D4](contratos/PERFIL-D4.md)
 - [Evidência de testes D4](documentos/VERIFICACAO-D4.md)
 - [Perfil de execução D3](contratos/PERFIL-D3.md)
@@ -62,3 +62,9 @@ Sem aprendizado livre de linguagem, sem generalização neural ou alteração au
 Gramática de contagem de linhas e prévia de sequência explícita com 2 a 8 cláusulas; validação integral, cadeia de dependências e nenhum despacho implícito.
 
 140 testes funcionais locais, candidato. [Arquitetura Word](documentos/ARQUITETURA-D6.docx), [evidências](documentos/VERIFICACAO-D6.md), [perfil](contratos/PERFIL-D6.md). Sem homologação Windows/BIM/CAIN real.
+
+## Piloto D7
+
+Prévia integral de DAG declarativo com 1–16 passos, bifurcação, verificação de ciclo e autorização. Gramática de contagem de palavras; integração com gate ÍMPETO.
+
+161 testes locais, candidato. [Word com desenhos](documentos/ARQUITETURA-D7.docx), [evidência](documentos/VERIFICACAO-D7.md), [perfil](contratos/PERFIL-D7.md). Sem homologação externa.

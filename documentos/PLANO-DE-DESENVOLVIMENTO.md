@@ -63,3 +63,9 @@ Sem aprendizado livre de linguagem, sem generalização neural ou alteração au
 34 testes próprios, 6 novos. Cláusulas com literal contendo ponto e vírgula, orçamento, IDs, catálogo, autorização e ambiguidade. Worker real retorna prévia sem recibos de execução.
 
 Próximo: converter prévia validada em proposta de DAG sob novo gate de autorização; testar maior variedade de linguagem e mecanismos de esclarecimento. [Provas](VERIFICACAO-D6.md). [Arquitetura Word](ARQUITETURA-D6.docx).
+
+## Checkpoint D7
+
+40 testes próprios, 6 novos. Bifurcação, ciclo, IDs repetidos, referência inexistente, ambiguidade, autorização, orçamento/catálogo e gramática. Teste integrado de worker real retorna DAG e ÍMPETO valida objetivos.
+
+D8: inferir propostas estruturadas apenas dentro de objetivos conhecidos, testar esclarecimento e generalização com dados inéditos; sem promover modelo automaticamente. [Evidências](VERIFICACAO-D7.md), [Word](ARQUITETURA-D7.docx).
