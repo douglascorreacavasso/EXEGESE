@@ -1,10 +1,12 @@
 """D9: diagnóstico de slots sem adivinhar valores, editar missão ou emitir comando."""
 from .core import available, valid_needle
-from .objective import METRICS, integer_in, path_ok
+from .objective import METRICS, integer_in, path_ok, valid_digest, selected_seed
+from .core import ClarificationRequired
 from .protocolo import validate
 
 def rules():
     specs={
+        "files.sha256.equals":("files.sha256",{"path":lambda v:path_ok({"path":v}),"sha256":valid_digest}),
         "files.list.contains_any":("files.list",{"min_count":lambda v:integer_in(v,1,50)}),
         "files.text_count.at_least":("files.text_count",{"path":lambda v:path_ok({"path":v}),
             "needle":valid_needle,"min_count":lambda v:integer_in(v,1,1048576)})}
@@ -13,7 +15,7 @@ def rules():
              **{field:(lambda v,lim=lim:integer_in(v,*lim)) for field,lim in limits.items()}})
     return specs
 
-def diagnose_objective(mission,*,list_first=False,executor_catalog=None):
+def diagnose_objective(mission,*,list_first=False,seed_index=None,executor_catalog=None):
     validate("mission",mission)
     if type(list_first) is not bool:raise ValueError("política inválida")
     specs=rules();issues=[];criteria=mission["criteria"];catalog=available(mission,executor_catalog)
@@ -21,8 +23,8 @@ def diagnose_objective(mission,*,list_first=False,executor_catalog=None):
         issues.append({"criterion_index":index,"code":code,"fields":sorted(fields)})
     if len(criteria)>min(16,mission["budget"]["max_tasks"]):
         add(0,"budget_exceeded")
-    if list_first and sum(c["predicate_id"]=="files.list.contains_any" for c in criteria)!=1:
-        add(0,"list_seed_ambiguous")
+    try:selected_seed(mission,list_first,seed_index)
+    except ClarificationRequired:add(0,"list_seed_ambiguous")
     for index,c in enumerate(criteria,1):
         pred=c["predicate_id"];a=c["arguments"]
         if pred not in specs:

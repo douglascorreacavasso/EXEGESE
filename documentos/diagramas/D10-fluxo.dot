@@ -1,0 +1,14 @@
+digraph G {
+graph [bgcolor="white",rankdir=TB,pad="0.14",nodesep="0.24",ranksep="0.36",dpi=190];
+node [shape=box,style="rounded,filled",fillcolor="#EAF2F6",color="#647F8D",fontname="DejaVu Sans",fontsize=13,margin="0.13,0.08"];
+edge [color="#647F8D",fontname="DejaVu Sans",fontsize=10,arrowsize=0.65];
+A [label="Critérios e catálogo"];
+B [label="Diagnosticar campos e orçamento"];
+C [label="Seed ambíguo?",shape=diamond,fillcolor="#FFF1CE"];
+D [label="Listar índices declarados"];
+E [label="Escolha explícita do operador",fillcolor="#FFF1CE"];
+F [label="Validar escolha e critérios"];
+G [label="Prévia DAG tipada",fillcolor="#DDF2E5"];
+H [label="Gate de aprovação ÍMPETO"];
+A -> B -> C; C -> D [label="sim"]; D -> E -> F; C -> F [label="não"]; F -> G -> H;
+}

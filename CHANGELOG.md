@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.1.0-d10.candidate.1 — 28/12/2026
+
+- Duas novas famílias estáticas: SHA-256 esperado e tamanho máximo; alternativas declaradas para escolha explícita de seed de listagem.
+- 21 novos testes + 201 regressões: 222/222.
+- Word D10, fontes DOT e perfil D10 versionados; D9 preservado.
+
 ## 0.1.0-d9.candidate.1 — 28/12/2026
 
 - Diagnóstico tipado e correlacionado de critérios incompletos, inválidos ou não suportados; sem preencher ou executar automaticamente.

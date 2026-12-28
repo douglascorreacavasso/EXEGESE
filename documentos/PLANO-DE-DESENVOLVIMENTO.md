@@ -81,3 +81,9 @@ D9: esclarecer critérios incompletos sem inventar permissões, ampliar família
 52 testes próprios, 6 novos. Diagnóstico pronto coincide com prévia válida; lista campos faltantes e inválidos, detecta extras sem ecoar seus nomes, predicado desconhecido, catálogo ausente, seed ambíguo e orçamento insuficiente. Corrigir argumento sem capacidade não cria autorização. Missão permanece imutável e nenhum comando é emitido pelo diagnóstico.
 
 D10: ampliar famílias de objetivos e testar alternativas de esclarecimento com holdout; comparar exatidão de slots antes de qualquer modelo local; gate de nova missão permanece. [Evidências](VERIFICACAO-D9.md), [Word](ARQUITETURA-D9.docx).
+
+## Checkpoint D10
+
+58 testes próprios, seis novos. Compilação de SHA-256 esperado e tamanho máximo, diagnóstico de digest inválido e limites booleano/negativo/excessivo. Duas listagens geram alternativas 1 e 3; sem escolha explícita a prévia é recusada, escolha 3 produz dependências da task-003. Índice inválido, booleano ou opção sem list_first são recusados; catálogo ainda obrigatório. Integração por worker real gera três recibos após gate.
+
+D11: ampliar famílias verificáveis, testar variantes de linguagem em holdout e desenvolver esclarecimento por referência com evidências, sem inferir permissões. [Evidências](VERIFICACAO-D10.md), [Word](ARQUITETURA-D10.docx).

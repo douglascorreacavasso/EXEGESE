@@ -354,3 +354,21 @@ flowchart TD
 ```
 
 [Word](ARQUITETURA-D9.docx), fontes [componentes](diagramas/D9-componentes.dot), [fluxograma](diagramas/D9-fluxo.dot) e [perfil](../contratos/PERFIL-D9.md).
+
+## D10 — mudanças de arquitetura
+
+Duas novas famílias estáticas: SHA-256 esperado e tamanho máximo; alternativas declaradas para escolha explícita de seed de listagem.
+
+```mermaid
+flowchart TD
+ A[Critérios e política de listagem] --> B[Diagnóstico de campos e catálogo]
+ B --> C{Seed ambíguo?}
+ C -->|Sim| D[Retornar índices declarados]
+ D --> E[Operador escolhe índice]
+ E --> F[Validar escolha e todos os critérios]
+ C -->|Não| F
+ F --> G[Prévia DAG tipada]
+ G --> H[Gate ÍMPETO; execução separada]
+```
+
+[Word](ARQUITETURA-D10.docx), fontes [componentes](diagramas/D10-componentes.dot), [fluxograma](diagramas/D10-fluxo.dot) e [perfil](../contratos/PERFIL-D10.md).
