@@ -69,3 +69,9 @@ Próximo: converter prévia validada em proposta de DAG sob novo gate de autoriz
 40 testes próprios, 6 novos. Bifurcação, ciclo, IDs repetidos, referência inexistente, ambiguidade, autorização, orçamento/catálogo e gramática. Teste integrado de worker real retorna DAG e ÍMPETO valida objetivos.
 
 D8: inferir propostas estruturadas apenas dentro de objetivos conhecidos, testar esclarecimento e generalização com dados inéditos; sem promover modelo automaticamente. [Evidências](VERIFICACAO-D7.md), [Word](ARQUITETURA-D7.docx).
+
+## Checkpoint D8
+
+46 testes próprios, 6 novos. Prévia autônoma dos critérios, list_first com seed único, texto livre sem autoridade, entrada/mínimo malformados, catálogo e orçamento. Integração do worker real com gate e execução de três tarefas.
+
+D9: esclarecer critérios incompletos sem inventar permissões, ampliar famílias conhecidas e testar desambiguação/reuso de evidência. [Evidências](VERIFICACAO-D8.md), [Word](ARQUITETURA-D8.docx).

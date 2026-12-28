@@ -1,6 +1,6 @@
 # EXEGESE — Interpretador Universal de Comandos
 
-**Versão candidata:** 0.1.0-d7.candidate.1 · 28/12/2026  
+**Versão candidata:** 0.1.0-d8.candidate.1 · 28/12/2026  
 **Direção:** Douglas Corrêa Cavasso  
 **Estado:** quinto piloto funcional em Linux, aprendizado especializado e processos separados; não homologado.
 
@@ -9,9 +9,9 @@ EXEGESE transforma intenções humanas, solicitações do BIM e tarefas do ÍMPE
 - [Arquitetura e requisitos](documentos/ARQUITETURA.md)
 - [Plano e testes](documentos/PLANO-DE-DESENVOLVIMENTO.md)
 - [Integração entre os três programas](documentos/INTEGRACAO-TRIADE.md)
-- [Arquitetura e diagramas em Word](documentos/ARQUITETURA-D7.docx)
-- [Perfil de execução D7](contratos/PERFIL-D7.md)
-- [Evidência de testes D7](documentos/VERIFICACAO-D7.md)
+- [Arquitetura e diagramas em Word](documentos/ARQUITETURA-D8.docx)
+- [Perfil de execução D8](contratos/PERFIL-D8.md)
+- [Evidência de testes D8](documentos/VERIFICACAO-D8.md)
 - [Perfil de execução D4](contratos/PERFIL-D4.md)
 - [Evidência de testes D4](documentos/VERIFICACAO-D4.md)
 - [Perfil de execução D3](contratos/PERFIL-D3.md)
@@ -68,3 +68,9 @@ Gramática de contagem de linhas e prévia de sequência explícita com 2 a 8 cl
 Prévia integral de DAG declarativo com 1–16 passos, bifurcação, verificação de ciclo e autorização. Gramática de contagem de palavras; integração com gate ÍMPETO.
 
 161 testes locais, candidato. [Word com desenhos](documentos/ARQUITETURA-D7.docx), [evidência](documentos/VERIFICACAO-D7.md), [perfil](contratos/PERFIL-D7.md). Sem homologação externa.
+
+## Piloto D8
+
+Compilação de critérios estáticos em prévia de DAG tipada, política opcional de listagem antes dos demais critérios e gramática de métricas agregadas.
+
+181 testes locais, candidato. [Word com desenhos](documentos/ARQUITETURA-D8.docx), [evidência](documentos/VERIFICACAO-D8.md), [perfil](contratos/PERFIL-D8.md). Sem homologação externa.

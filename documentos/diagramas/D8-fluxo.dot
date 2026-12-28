@@ -1,0 +1,8 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.13",nodesep="0.28",ranksep="0.32",fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",fillcolor="#EAF2F5",color="#476675",fontname="DejaVu Sans",fontsize=12,margin="0.14,0.08"];
+edge [color="#476675",fontname="DejaVu Sans",fontsize=10,arrowsize=.7];
+
+  a[label="Receber critérios estruturados"]; q[label="Conhecidos e válidos?",shape=diamond,fillcolor="#FFF0D1"]; n[label="Esclarecer\nsem prévia",fillcolor="#F4E4E4"]; b[label="Compilar IDs e instruções"]; c[label="Opcional: list_first\nseed único"]; r[label="Catálogo e DAG válidos?",shape=diamond,fillcolor="#FFF0D1"]; yes[label="Prévia integral tipada",fillcolor="#D9EFE0"]; g[label="ÍMPETO\ncritérios + aprovação"];
+  a->q;q->n[label="não"];q->b[label="sim"];b->c->r;r->n[label="não"];r->yes[label="sim"];yes->g;
+}

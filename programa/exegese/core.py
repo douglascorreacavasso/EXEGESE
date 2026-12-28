@@ -12,6 +12,7 @@ CAPABILITIES = {
     "files.text_count": {"version": "1.0.0", "effect": "read_only"},
     "files.line_count": {"version": "1.0.0", "effect": "read_only"},
     "files.word_count": {"version": "1.0.0", "effect": "read_only"},
+    "files.text_stats": {"version": "1.0.0", "effect": "read_only"},
 }
 
 def available(mission, executor_catalog=None):
@@ -52,10 +53,12 @@ def interpret(mission, task_id, instruction, depends_on=(), *, executor_catalog=
         cap,inputs="files.line_count",{"path":m.group(1)}
     elif (m := re.fullmatch(r"(?i:contar palavras de|conte as palavras de) (" + NAME + ")", text)):
         cap,inputs="files.word_count",{"path":m.group(1)}
+    elif (m := re.fullmatch(r"(?i:medir texto de|meça o texto de) (" + NAME + ")", text)):
+        cap,inputs="files.text_stats",{"path":m.group(1)}
     else:
         raise ClarificationRequired("instrução ambígua ou capacidade não implementada",
             ('listar arquivos', 'calcular sha256 de NOME', 'verificar tamanho de NOME',
-             'contar ocorrências de "TEXTO" em NOME', "contar linhas de NOME", "contar palavras de NOME"))
+             'contar ocorrências de "TEXTO" em NOME', "contar linhas de NOME", "contar palavras de NOME", "medir texto de NOME"))
     if cap not in available(mission, executor_catalog):
         raise PermissionError("capacidade/efeito fora da missão")
     deps = list(depends_on)

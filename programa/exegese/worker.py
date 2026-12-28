@@ -7,6 +7,7 @@ from .core import Interpreter,ClarificationRequired,available
 from .learning import LearningInterpreter
 from .sequence import preview
 from .dag import preview_dag
+from .objective import preview_objective
 from .protocolo import canonical,digest,validate
 from .wire import MAX_WIRE,load,response
 
@@ -19,6 +20,8 @@ def handle(req,config):
     try:
         if op=="catalog" and a=={}:
             return response(req,"ok",{"catalog":available(m,config["catalog"])})
+        if op=="translate" and set(a)=={"mode","list_first"} and a["mode"]=="objective":
+            return response(req,"ok",{"commands":preview_objective(m,list_first=a["list_first"],executor_catalog=config["catalog"])})
         if op=="translate" and set(a)=={"mode","steps"} and a["mode"]=="dag":
             return response(req,"ok",{"commands":preview_dag(m,a["steps"],executor_catalog=config["catalog"])})
         if op=="translate" and set(a)=={"mode","task_ids","instruction"} and a["mode"]=="sequence":

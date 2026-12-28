@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.1.0-d8.candidate.1 — 28/12/2026
+
+- Compilação de critérios estáticos em prévia de DAG tipada, política opcional de listagem antes dos demais critérios e gramática de métricas agregadas.
+- 20 novos testes + 161 regressões: 181/181.
+- Word D8, fontes DOT e perfil D8 versionados; D7 preservado.
+
 ## 0.1.0-d7.candidate.1 — 28/12/2026
 
 - Prévia integral de DAG declarativo com 1–16 passos, bifurcação, verificação de ciclo e autorização. Gramática de contagem de palavras; integração com gate ÍMPETO.

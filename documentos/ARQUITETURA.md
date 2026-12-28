@@ -318,3 +318,21 @@ flowchart TD
 ```
 
 [Word](ARQUITETURA-D7.docx), fontes [componentes](diagramas/D7-componentes.dot), [fluxograma](diagramas/D7-fluxo.dot) e [perfil](../contratos/PERFIL-D7.md).
+
+## D8 — mudanças de arquitetura
+
+Compilação de critérios estáticos em prévia de DAG tipada, política opcional de listagem antes dos demais critérios e gramática de métricas agregadas.
+
+```mermaid
+flowchart TD
+ A[Critérios autorizados] --> B{Todos conhecidos?}
+ B -->|Não| N[Esclarecer; nenhuma prévia]
+ B -->|Sim| C[Compilar instruções e IDs]
+ C --> D[Dependências opcionais list_first]
+ D --> E{Gramática, DAG e catálogo válidos?}
+ E -->|Não| N
+ E -->|Sim| F[Prévia tipada]
+ F --> G[Gate ÍMPETO: aprovação e critérios]
+```
+
+[Word](ARQUITETURA-D8.docx), fontes [componentes](diagramas/D8-componentes.dot), [fluxograma](diagramas/D8-fluxo.dot) e [perfil](../contratos/PERFIL-D8.md).
