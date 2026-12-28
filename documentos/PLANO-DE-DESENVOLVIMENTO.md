@@ -87,3 +87,15 @@ D10: ampliar famílias de objetivos e testar alternativas de esclarecimento com 
 58 testes próprios, seis novos. Compilação de SHA-256 esperado e tamanho máximo, diagnóstico de digest inválido e limites booleano/negativo/excessivo. Duas listagens geram alternativas 1 e 3; sem escolha explícita a prévia é recusada, escolha 3 produz dependências da task-003. Índice inválido, booleano ou opção sem list_first são recusados; catálogo ainda obrigatório. Integração por worker real gera três recibos após gate.
 
 D11: ampliar famílias verificáveis, testar variantes de linguagem em holdout e desenvolver esclarecimento por referência com evidências, sem inferir permissões. [Evidências](VERIFICACAO-D10.md), [Word](ARQUITETURA-D10.docx).
+
+## D11 concluída no candidato
+
+64 testes locais, seis novos; incluem referência única/ambígua/ausente, entradas indevidas e correlações alteradas. Integração com workers reais confirma dois candidatos, um nome exato, nenhuma leitura extra e rejeição de journal adulterado.
+
+246 testes unitários e de integração aprovados (64 EXEGESE, 69 Executor, 113 ÍMPETO); 24 novos e 222 regressões. Três verificações D0 adicionais de formato (3 schemas, 3 fixtures, 7 negativos, 3 hashes e correlação de IDs por repositório). Laboratório Linux/POSIX; sem CI remota.
+
+### D12 proposta
+
+Revalidar existência e escopo em nova missão autorizada; criar fluxo de esclarecimento de ambiguidades; estudar integração contextual com BIM.
+
+**Não homologado:** Snapshot pode estar obsoleto. Nomes ASCII delimitados e comparação literal, sem glob. Não autoriza escrita, não gera comandos e não confia em recibos externos não autenticados.

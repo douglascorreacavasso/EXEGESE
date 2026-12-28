@@ -1,6 +1,6 @@
 # EXEGESE — Interpretador Universal de Comandos
 
-**Versão candidata:** 0.1.0-d10.candidate.1 · 28/12/2026  
+**Versão candidata:** 0.1.0-d11.candidate.1 · 28/12/2026  
 **Direção:** Douglas Corrêa Cavasso  
 **Estado:** quinto piloto funcional em Linux, aprendizado especializado e processos separados; não homologado.
 
@@ -9,7 +9,10 @@ EXEGESE transforma intenções humanas, solicitações do BIM e tarefas do ÍMPE
 - [Arquitetura e requisitos](documentos/ARQUITETURA.md)
 - [Plano e testes](documentos/PLANO-DE-DESENVOLVIMENTO.md)
 - [Integração entre os três programas](documentos/INTEGRACAO-TRIADE.md)
-- [Arquitetura e diagramas em Word](documentos/ARQUITETURA-D10.docx)
+- [Arquitetura e diagramas em Word D11](documentos/ARQUITETURA-D11.docx)
+- [Perfil D11](contratos/PERFIL-D11.md)
+- [Evidências D11](documentos/VERIFICACAO-D11.md)
+- [Arquitetura D10 (histórico)](documentos/ARQUITETURA-D10.docx)
 - [Perfil de execução D10](contratos/PERFIL-D10.md)
 - [Evidência de testes D10](documentos/VERIFICACAO-D10.md)
 - [Perfil de execução D4](contratos/PERFIL-D4.md)
@@ -90,3 +93,11 @@ Duas novas famílias estáticas: SHA-256 esperado e tamanho máximo; alternativa
 58 testes próprios, seis novos. Compilação de SHA-256 esperado e tamanho máximo, diagnóstico de digest inválido e limites booleano/negativo/excessivo. Duas listagens geram alternativas 1 e 3; sem escolha explícita a prévia é recusada, escolha 3 produz dependências da task-003. Índice inválido, booleano ou opção sem list_first são recusados; catálogo ainda obrigatório. Integração por worker real gera três recibos após gate.
 
 [Word D10](documentos/ARQUITETURA-D10.docx) · [Perfil D10](contratos/PERFIL-D10.md) · [Evidência D10](documentos/VERIFICACAO-D10.md). Candidato, não homologado.
+
+## D11 — Resolução literal de referências por evidência
+
+EXEGESE interpreta nomes exatos ou prefixos sobre uma listagem estática já verificada. A tradução não escolhe silenciosamente entre resultados nem transforma evidência histórica em permissão.
+
+64 testes locais, seis novos; incluem referência única/ambígua/ausente, entradas indevidas e correlações alteradas. Integração com workers reais confirma dois candidatos, um nome exato, nenhuma leitura extra e rejeição de journal adulterado. 246 testes unitários e de integração aprovados (64 EXEGESE, 69 Executor, 113 ÍMPETO); 24 novos e 222 regressões. Três verificações D0 adicionais de formato (3 schemas, 3 fixtures, 7 negativos, 3 hashes e correlação de IDs por repositório). Laboratório Linux/POSIX; sem CI remota.
+
+**Limites:** Snapshot pode estar obsoleto. Nomes ASCII delimitados e comparação literal, sem glob. Não autoriza escrita, não gera comandos e não confia em recibos externos não autenticados.

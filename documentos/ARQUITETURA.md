@@ -372,3 +372,15 @@ flowchart TD
 ```
 
 [Word](ARQUITETURA-D10.docx), fontes [componentes](diagramas/D10-componentes.dot), [fluxograma](diagramas/D10-fluxo.dot) e [perfil](../contratos/PERFIL-D10.md).
+
+## D11 — Resolução literal de referências por evidência
+
+EXEGESE interpreta nomes exatos ou prefixos sobre uma listagem estática já verificada. A tradução não escolhe silenciosamente entre resultados nem transforma evidência histórica em permissão.
+
+ÍMPETO consulta journal concluído. EXEGESE verifica missão, comando, recibo, hash e escopo; normaliza comparação casefold e devolve zero, um ou múltiplos nomes. O worker é conferido por recomputação.
+
+Usa evidência de leitura validada em vez de nova inspeção. Resultado não cria receipt, não altera arquivos, não transfere autoridade. Hash protege vínculo lógico, não prova autenticidade de origem.
+
+**Limites:** Snapshot pode estar obsoleto. Nomes ASCII delimitados e comparação literal, sem glob. Não autoriza escrita, não gera comandos e não confia em recibos externos não autenticados.
+
+[Word D11 com diagramas](ARQUITETURA-D11.docx) · [Componentes DOT](diagramas/D11-componentes.dot) · [Fluxograma DOT](diagramas/D11-fluxo.dot) · [Perfil](../contratos/PERFIL-D11.md)

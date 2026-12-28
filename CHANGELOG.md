@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.1.0-d11.candidate.1 — 28/12/2026
+
+- EXEGESE interpreta nomes exatos ou prefixos sobre uma listagem estática já verificada. A tradução não escolhe silenciosamente entre resultados nem transforma evidência histórica em permissão.
+- 24 novos testes + 222 regressões: 246/246.
+- Word D11, diagramas DOT, perfil e evidências; D10 preservado.
+
 ## 0.1.0-d10.candidate.1 — 28/12/2026
 
 - Duas novas famílias estáticas: SHA-256 esperado e tamanho máximo; alternativas declaradas para escolha explícita de seed de listagem.
