@@ -9,6 +9,7 @@ CAPABILITIES = {
     "files.list": {"version": "1.0.0", "effect": "read_only"},
     "files.sha256": {"version": "1.0.0", "effect": "read_only"},
     "files.stat": {"version": "1.0.0", "effect": "read_only"},
+    "files.text_count": {"version": "1.0.0", "effect": "read_only"},
 }
 
 def available(mission, executor_catalog=None):
@@ -21,19 +22,34 @@ def available(mission, executor_catalog=None):
             (executor_catalog is None or executor_catalog.get(cap) == meta)}
 
 
+class ClarificationRequired(ValueError):
+    """Nenhum comando quando faltam referência/estrutura inequívocas."""
+    def __init__(self, message, examples=()):
+        super().__init__(message)
+        self.examples = tuple(examples)
+
+def valid_needle(needle):
+    return isinstance(needle, str) and 1 <= len(needle) <= 80 and needle.isprintable() and '"' not in needle and bool(needle.strip())
+
 def interpret(mission, task_id, instruction, depends_on=(), *, executor_catalog=None):
     validate("mission", mission)
+    if not isinstance(instruction,str) or len(instruction) > 256 or not instruction.strip() or not instruction.strip().isprintable():
+        raise ClarificationRequired("instrução vazia, longa ou com controles")
     text = instruction.strip()
-    if text == "listar arquivos":
+    if re.fullmatch(r"(?:listar|liste) arquivos", text, re.IGNORECASE):
         cap, inputs = "files.list", {"path": ".", "max_entries": 50}
-    elif (m := re.fullmatch(r"listar até ([1-9]|[1-4][0-9]|50) arquivos", text)):
+    elif (m := re.fullmatch(r"(?:listar|liste) até ([1-9]|[1-4][0-9]|50) arquivos", text, re.IGNORECASE)):
         cap, inputs = "files.list", {"path": ".", "max_entries": int(m.group(1))}
-    elif (m := re.fullmatch(r"verificar tamanho de (" + NAME + ")", text)):
+    elif (m := re.fullmatch(r"(?i:verificar tamanho de|verifique o tamanho de) (" + NAME + ")", text)):
         cap, inputs = "files.stat", {"path": m.group(1)}
-    elif (m := re.fullmatch(r"calcular sha256 de (" + NAME + ")", text)):
+    elif (m := re.fullmatch(r"(?i:calcular sha-?256 de|calcule o sha-?256 de) (" + NAME + ")", text)):
         cap, inputs = "files.sha256", {"path": m.group(1)}
+    elif (m := re.fullmatch(r'(?i:contar ocorrências de|conte as ocorrências de) "([^"]{1,80})" (?i:em) (' + NAME + ')', text)) and valid_needle(m.group(1)):
+        cap, inputs = "files.text_count", {"path": m.group(2), "needle": m.group(1)}
     else:
-        raise ValueError("instrução ambígua ou capacidade não implementada")
+        raise ClarificationRequired("instrução ambígua ou capacidade não implementada",
+            ('listar arquivos', 'calcular sha256 de NOME', 'verificar tamanho de NOME',
+             'contar ocorrências de "TEXTO" em NOME'))
     if cap not in available(mission, executor_catalog):
         raise PermissionError("capacidade/efeito fora da missão")
     deps = list(depends_on)

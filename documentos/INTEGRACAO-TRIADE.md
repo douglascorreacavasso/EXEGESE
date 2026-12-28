@@ -98,3 +98,7 @@ Integração via funções locais e contratos 1.0.0. Três bancos independentes.
 ## Checkpoint D2
 
 ÍMPETO envia dependências e comprova critérios; EXEGESE aceita catálogo do Executor e usa a interseção com autorização; Executor exige recibos predecessores e fornece lookup. 30 testes integrados, incluindo duas quedas de subprocesso. A autorização não muda e bancos continuam separados. [Perfil D2](../contratos/PERFIL-D2.md) · [verificação](VERIFICACAO-D2.md).
+
+## Checkpoint D3
+
+Busca dinâmica end-to-end com critérios e orçamento, proposta de ordenação sem autoridade, hash verificado e alternativas dispensadas. 46 testes integrados. [Levantamento de programas existentes](PORTFOLIO-D3.md) · [perfil](../contratos/PERFIL-D3.md) · [prova](VERIFICACAO-D3.md).

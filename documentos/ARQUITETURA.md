@@ -1,6 +1,6 @@
 # EXEGESE — Arquitetura de software e linguagem intermediária
 
-**Design v0.1.0-draft.1 | 28/12/2026 | Estado: design original (D0); implementações parciais D1/D2 abaixo.**
+**Design v0.1.0-draft.1 | 28/12/2026 | Estado: design original (D0); implementações parciais D1/D2/D3 abaixo.**
 
 ## 1. Responsabilidade
 
@@ -200,3 +200,30 @@ flowchart TD
 ```
 
 Ver [perfil operacional](../contratos/PERFIL-D2.md) e [verificação](VERIFICACAO-D2.md).
+
+## Implementação parcial D3
+
+Mais formas explícitas de instrução PT-BR, normalização de verbos sem mudar nome do arquivo, erro de esclarecimento com exemplos, quarta capacidade files.text_count.
+
+Gramática ainda fechada e determinística. Sem modelo local, sem interpretação aberta, sem resolução de referência ambígua por IA.
+
+```mermaid
+flowchart TD
+ A[Objetivo de busca e hash autorizado] --> B[ÍMPETO cria tarefa de descoberta]
+ B --> C[EXEGESE interpreta listagem]
+ C --> D[Executor observa raiz]
+ D --> E[Confere recibo e nomes elegíveis]
+ E --> F[Proposta opcional de ordenação]
+ F --> G{Permutação válida?}
+ G -->|Sim| H[Plano persistido]
+ G -->|Não| I[Ordem determinística]
+ I --> H
+ H --> J[Executor confere candidato e hash]
+ J --> K{Digest igual ao alvo?}
+ K -->|Sim| L[Conclui e dispensa restantes]
+ K -->|Não ou erro| M{Ainda há alternativa?}
+ M -->|Sim| J
+ M -->|Não| N[Incompleta sem falso sucesso]
+```
+
+[Perfil D3](../contratos/PERFIL-D3.md) · [Verificação D3](VERIFICACAO-D3.md) · [Portfólio](PORTFOLIO-D3.md).

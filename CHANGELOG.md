@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.1.0-d3.candidate.1 — 28/12/2026
+
+- Mais formas explícitas de instrução PT-BR, normalização de verbos sem mudar nome do arquivo, erro de esclarecimento com exemplos, quarta capacidade files.text_count.
+- 27 novos testes e 52 regressões D1/D2 aprovados: 79/79.
+- Contrato estrutural D0 preservado, perfil D3 e evidências. Candidato sem homologação externa.
+
 ## 0.1.0-d2.candidate.1 — 28/12/2026
 
 - Catálogo de capacidades/versionamento, interseção com disponibilidade declarada do Executor, terceira capacidade files.stat, listagem com limite explícito e dependências no comando.
