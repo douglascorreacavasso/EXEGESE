@@ -99,3 +99,15 @@ D11: ampliar famílias verificáveis, testar variantes de linguagem em holdout e
 Revalidar existência e escopo em nova missão autorizada; criar fluxo de esclarecimento de ambiguidades; estudar integração contextual com BIM.
 
 **Não homologado:** Snapshot pode estar obsoleto. Nomes ASCII delimitados e comparação literal, sem glob. Não autoriza escrita, não gera comandos e não confia em recibos externos não autenticados.
+
+## D12 concluída no candidato
+
+70 testes locais, seis novos. Verificados escolha explícita, caso único, ausência, grafia alterada, colisão e prova inválida. Ensaio integrado com workers reais: dois nomes anteriores, um removido, outro confirmado; exatamente um recibo por missão.
+
+269 testes unitários e de integração aprovados (70 EXEGESE, 79 Executor, 120 ÍMPETO); 23 novos e 246 regressões. Três verificações D0 adicionais de formato. Laboratório Linux/POSIX, sem CI remota.
+
+### D13 proposta
+
+Associar nova observação à identidade do arquivo sob missão autorizada, ampliar esclarecimento contextual e validar integração real com BIM.
+
+**Não homologado:** Nome confirmado não comprova identidade ou existência após o snapshot. Ordem temporal não autenticada. Não autoriza operação subsequente nem resolve ambiguidades sozinho.

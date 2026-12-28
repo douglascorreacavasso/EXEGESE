@@ -384,3 +384,27 @@ Usa evidência de leitura validada em vez de nova inspeção. Resultado não cri
 **Limites:** Snapshot pode estar obsoleto. Nomes ASCII delimitados e comparação literal, sem glob. Não autoriza escrita, não gera comandos e não confia em recibos externos não autenticados.
 
 [Word D11 com diagramas](ARQUITETURA-D11.docx) · [Componentes DOT](diagramas/D11-componentes.dot) · [Fluxograma DOT](diagramas/D11-fluxo.dot) · [Perfil](../contratos/PERFIL-D11.md)
+
+## D12 — Revalidação de referência em nova missão
+
+EXEGESE compara duas evidências de listagem verificadas no mesmo escopo. Um nome ambíguo requer escolha explícita, e a nova observação pode confirmar, apontar mudança de grafia, ambiguidade ou ausência.
+
+ÍMPETO só fornece journals concluídos de missões distintas. EXEGESE verifica as duas provas, restringe a seleção aos candidatos anteriores e compara a grafia exata no novo snapshot. A saída informa o status sem conceder autoridade.
+
+Dois hashes do snapshot e candidatos explícitos permitem auditoria. O worker de nova missão é vinculado ao escopo; ÍMPETO recompõe e confere a resposta. O protocolo não cria recibos nem inicia nova leitura.
+
+**Limites:** Nome confirmado não comprova identidade ou existência após o snapshot. Ordem temporal não autenticada. Não autoriza operação subsequente nem resolve ambiguidades sozinho.
+
+[Word D12 com diagramas](ARQUITETURA-D12.docx) · [Componentes DOT](diagramas/D12-componentes.dot) · [Fluxograma DOT](diagramas/D12-fluxo.dot) · [Perfil](../contratos/PERFIL-D12.md)
+
+```mermaid
+flowchart TD
+ A[Provas anteriores e novas] --> B{Escopo e provas válidos?}
+ B -->|não| C[Recusar]
+ B -->|sim| D{Seleção válida ou único?}
+ D -->|não| E[Esclarecimento]
+ D -->|sim| F[Comparar nome literal]
+ F --> G[Confirmado, ausente, alterado ou ambíguo]
+ E --> H[Sem autoridade]
+ G --> H
+```

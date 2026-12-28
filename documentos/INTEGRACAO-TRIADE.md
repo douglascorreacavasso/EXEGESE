@@ -148,3 +148,11 @@ EXEGESE interpreta nomes exatos ou prefixos sobre uma listagem estática já ver
 ÍMPETO consulta journal concluído. EXEGESE verifica missão, comando, recibo, hash e escopo; normaliza comparação casefold e devolve zero, um ou múltiplos nomes. O worker é conferido por recomputação.
 
 Gerente/BIM autoriza missão e regra; ÍMPETO mantém sessão, EXEGESE interpreta ou resolve referência, Executor executa capacidades concedidas. A escrita D11 é laboratório isolado e não constitui rota RPC; CAIN não eleva autorização. [Perfil comum](../contratos/PERFIL-D11.md).
+
+## D12 — fronteiras
+
+EXEGESE compara duas evidências de listagem verificadas no mesmo escopo. Um nome ambíguo requer escolha explícita, e a nova observação pode confirmar, apontar mudança de grafia, ambiguidade ou ausência.
+
+ÍMPETO só fornece journals concluídos de missões distintas. EXEGESE verifica as duas provas, restringe a seleção aos candidatos anteriores e compara a grafia exata no novo snapshot. A saída informa o status sem conceder autoridade.
+
+Gerente/BIM autoriza missão e regra; ÍMPETO mantém sessão, EXEGESE interpreta ou resolve referência, Executor executa capacidades concedidas. A escrita/reconciliação D12 é laboratório isolado e não constitui rota RPC; CAIN não eleva autorização. [Perfil comum](../contratos/PERFIL-D12.md).

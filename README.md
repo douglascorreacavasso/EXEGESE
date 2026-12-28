@@ -1,15 +1,18 @@
 # EXEGESE — Interpretador Universal de Comandos
 
-**Versão candidata:** 0.1.0-d11.candidate.1 · 28/12/2026  
+**Versão candidata:** 0.1.0-d12.candidate.1 · 28/12/2026  
 **Direção:** Douglas Corrêa Cavasso  
-**Estado:** quinto piloto funcional em Linux, aprendizado especializado e processos separados; não homologado.
+**Estado:** candidato D12 funcional em laboratório Linux, com aprendizado especializado e processos separados; não homologado.
 
 EXEGESE transforma intenções humanas, solicitações do BIM e tarefas do ÍMPETO em contratos de ação tipados, explícitos, verificáveis e independentes de sistema operacional. Ele compreende e prepara; não executa nem escolhe os objetivos globais.
 
 - [Arquitetura e requisitos](documentos/ARQUITETURA.md)
 - [Plano e testes](documentos/PLANO-DE-DESENVOLVIMENTO.md)
 - [Integração entre os três programas](documentos/INTEGRACAO-TRIADE.md)
-- [Arquitetura e diagramas em Word D11](documentos/ARQUITETURA-D11.docx)
+- [Arquitetura e diagramas em Word D12](documentos/ARQUITETURA-D12.docx)
+- [Perfil D12](contratos/PERFIL-D12.md)
+- [Evidências D12](documentos/VERIFICACAO-D12.md)
+- [Arquitetura D11 (histórico)](documentos/ARQUITETURA-D11.docx)
 - [Perfil D11](contratos/PERFIL-D11.md)
 - [Evidências D11](documentos/VERIFICACAO-D11.md)
 - [Arquitetura D10 (histórico)](documentos/ARQUITETURA-D10.docx)
@@ -101,3 +104,11 @@ EXEGESE interpreta nomes exatos ou prefixos sobre uma listagem estática já ver
 64 testes locais, seis novos; incluem referência única/ambígua/ausente, entradas indevidas e correlações alteradas. Integração com workers reais confirma dois candidatos, um nome exato, nenhuma leitura extra e rejeição de journal adulterado. 246 testes unitários e de integração aprovados (64 EXEGESE, 69 Executor, 113 ÍMPETO); 24 novos e 222 regressões. Três verificações D0 adicionais de formato (3 schemas, 3 fixtures, 7 negativos, 3 hashes e correlação de IDs por repositório). Laboratório Linux/POSIX; sem CI remota.
 
 **Limites:** Snapshot pode estar obsoleto. Nomes ASCII delimitados e comparação literal, sem glob. Não autoriza escrita, não gera comandos e não confia em recibos externos não autenticados.
+
+## D12 — Revalidação de referência em nova missão
+
+EXEGESE compara duas evidências de listagem verificadas no mesmo escopo. Um nome ambíguo requer escolha explícita, e a nova observação pode confirmar, apontar mudança de grafia, ambiguidade ou ausência.
+
+70 testes locais, seis novos. Verificados escolha explícita, caso único, ausência, grafia alterada, colisão e prova inválida. Ensaio integrado com workers reais: dois nomes anteriores, um removido, outro confirmado; exatamente um recibo por missão. 269 testes unitários e de integração aprovados (70 EXEGESE, 79 Executor, 120 ÍMPETO); 23 novos e 246 regressões. Três verificações D0 adicionais de formato. Laboratório Linux/POSIX, sem CI remota.
+
+**Limites:** Nome confirmado não comprova identidade ou existência após o snapshot. Ordem temporal não autenticada. Não autoriza operação subsequente nem resolve ambiguidades sozinho.

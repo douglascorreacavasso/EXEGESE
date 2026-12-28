@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.1.0-d12.candidate.1 — 28/12/2026
+
+- EXEGESE compara duas evidências de listagem verificadas no mesmo escopo. Um nome ambíguo requer escolha explícita, e a nova observação pode confirmar, apontar mudança de grafia, ambiguidade ou ausência.
+- 23 novos testes + 246 regressões: 269/269.
+- Word D12, diagramas DOT, perfil e evidências; D11 preservado.
+
 ## 0.1.0-d11.candidate.1 — 28/12/2026
 
 - EXEGESE interpreta nomes exatos ou prefixos sobre uma listagem estática já verificada. A tradução não escolhe silenciosamente entre resultados nem transforma evidência histórica em permissão.

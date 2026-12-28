@@ -46,3 +46,31 @@ def resolve_reference(mission,command,receipt,evidence,query,*,executor_catalog=
              (x.casefold()==value if query["mode"]=="exact" else x.casefold().startswith(value))]
     return {"status":"unique" if len(choices)==1 else "ambiguous" if choices else "missing",
             "candidates":choices,"evidence_sha256":h}
+
+def revalidate_reference(previous_mission,previous_proof,current_mission,current_proof,query,*,selected=None,executor_catalog=None):
+    """D12: compara dois snapshots comprovados; não confere autorização de ação."""
+    validate("mission",previous_mission);validate("mission",current_mission)
+    if (previous_mission["scope"]!=current_mission["scope"] or
+        previous_mission["mission_id"]==current_mission["mission_id"]):
+        raise PermissionError("nova missão independente no mesmo escopo exigida")
+    for p in (previous_proof,current_proof):
+        if type(p) is not dict or set(p)!={"command","receipt","evidence"}:raise ValueError("prova inválida")
+    old=resolve_reference(previous_mission,**previous_proof,query=query)
+    # Validar a nova evidência mesmo se ainda houver ambiguidade a esclarecer.
+    new=resolve_reference(current_mission,**current_proof,query=query,executor_catalog=executor_catalog)
+    if previous_proof["receipt"]["command_sha256"]==current_proof["receipt"]["command_sha256"]:
+        raise PermissionError("recibo repetido")
+    if selected is not None and (not isinstance(selected,str) or selected not in old["candidates"]):
+        raise PermissionError("seleção não pertence à evidência anterior")
+    choice=selected if selected is not None else old["candidates"][0] if old["status"]=="unique" else None
+    if choice is None:
+        status="clarification_required" if old["status"]=="ambiguous" else "previous_missing"
+        candidates=new["candidates"]
+    else:
+        exact=resolve_reference(current_mission,**current_proof,query={"mode":"exact","value":choice},executor_catalog=executor_catalog)
+        candidates=exact["candidates"]
+        status=("confirmed" if candidates==[choice] else "ambiguous" if len(candidates)>1
+                else "changed" if candidates else "missing")
+    return {"status":status,"selected":choice,"previous_candidates":old["candidates"],
+            "current_candidates":candidates,"previous_evidence_sha256":old["evidence_sha256"],
+            "current_evidence_sha256":new["evidence_sha256"],"authority":False}

@@ -9,7 +9,7 @@ from .sequence import preview
 from .dag import preview_dag
 from .objective import preview_objective,seed_choices
 from .clarification import diagnose_objective
-from .reference import resolve_reference
+from .reference import resolve_reference,revalidate_reference
 from .protocolo import canonical,digest,validate
 from .wire import MAX_WIRE,load,response
 
@@ -22,6 +22,8 @@ def handle(req,config):
     try:
         if op=="catalog" and a=={}:
             return response(req,"ok",{"catalog":available(m,config["catalog"])})
+        if op=="translate" and set(a)=={"mode","previous_mission","previous_proof","current_proof","query","selected"} and a["mode"]=="revalidate_reference":
+            return response(req,"ok",revalidate_reference(a["previous_mission"],a["previous_proof"],m,a["current_proof"],a["query"],selected=a["selected"],executor_catalog=config["catalog"]))
         if op=="translate" and set(a)=={"mode","command","receipt","evidence","query"} and a["mode"]=="resolve_reference":
             return response(req,"ok",resolve_reference(m,a["command"],a["receipt"],a["evidence"],a["query"],executor_catalog=config["catalog"]))
         if op=="translate" and a=={"mode":"seed_choices"}:
