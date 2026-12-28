@@ -1,0 +1,148 @@
+# EXEGESE — Arquitetura de software e linguagem intermediária
+
+**Design v0.1.0-draft.1 | 28/12/2026 | Estado: proposto.**
+
+## 1. Responsabilidade
+
+EXEGESE é a inteligência de interpretação: recebe informação bruta, reconstrói significado a partir de contexto autorizado, identifica intenção, entidade, referência, restrições, entradas/saídas e critérios, resolve ambiguidades e converte comandos em uma representação intermediária (RI) que o Executor entende. A RI é independente de sistema operacional. Pode decompor uma tarefa complexa em DAG local de ações, mas não gerencia a missão ampla nem assume autoridade de execução.
+
+### Requisitos funcionais
+
+| ID | Requisito |
+|---|---|
+| X-F01 | Aceitar texto em português, requisição estruturada e tarefa enviada por BIM/ÍMPETO com contexto e escopo explícitos. |
+| X-F02 | Normalizar sem perder negação, unidades, ordem, identidade de alvos, caminhos, aspas ou condicionais; preservar fonte e hash. |
+| X-F03 | Extrair intenção, argumentos, entidades/referências, restrições, pré/pós-condições, condição de sucesso e autorização referenciada. |
+| X-F04 | Consultar catálogo tipado de capacidades/versionamento; só emitir capability reconhecida, nunca inventar ferramenta. |
+| X-F05 | Resolver referências pelos registros autorizados; ambiguidades materiais resultam em need_clarification; não adivinhar alvos/efeitos. |
+| X-F06 | Compor DAG local acíclico e contratos individuais; subação não pode ampliar a autoridade original. |
+| X-F07 | Validar tipo, valores, escopo, risco, pré/pós-condições e verificadores antes de transmitir; rejeitar desconhecidos. |
+| X-F08 | Gerar explicação clara do que foi interpretado e das incertezas; diferenciar proposta e execução. |
+| X-F09 | Aprender por exemplos corrigidos, templates, ontologia, grafo e, futuramente, política de interpretação/neural própria com holdout. |
+| X-F10 | Recuperar sessão de interpretação e deduplicação por hash; armazenar recibos e resultados por escopo, não segredo nem payload desnecessário. |
+| X-F11 | Reformular contrato a partir de erro de interpretação confirmado sem mascarar falhas ambientais do Executor. |
+| X-F12 | Permitir modelo local leve quando necessário, com saída restrita ao schema e validação independente, recusa sem fallback inseguro. |
+
+## 2. Arquitetura lógica
+
+```mermaid
+flowchart TB
+    SRC["BIM / ÍMPETO / usuário / API"] --> API["Entrada autenticada e escopo"]
+    API --> Norm["Normalização e segmentação reversível"]
+    Norm --> Sem["Intenção, entidades, condições"]
+    Context[("Contexto autorizado / ontologia local")] --> Sem
+    Sem --> Ref["Resolução de referências"]
+    Reg[("Catálogo de capacidades versionado")] --> Ref
+    Ref --> Amb{"Ambiguidade relevante?"}
+    Amb -- Sim --> Clar["Pedido de esclarecimento / alternativas"]
+    Amb -- Não --> IR["Compositor de RI / DAG local"]
+    IR --> Validate["Schema + semântica + autorização"]
+    Validate --> Guard{"Compatível?"}
+    Guard -- Não --> Reject["Recusa / abstenção / razão"]
+    Guard -- Sim --> Emit["Contrato tipado + explicação + hash"]
+    Emit --> EXEC["Executor Universal"]
+    EXEC --> Feedback["Recibo, erro tipado, correção autorizada"]
+    Feedback --> Exp[("Memória e experiência isoladas")]
+    Exp --> Sem
+    LLM["LLM leve opcional / CAIN consultivo"] -. candidato .-> Sem
+```
+
+| Componente | Papel |
+|---|---|
+| ingest | request ID, idioma, contexto mínimo, origem, escopo e sanitização |
+| normalizer | tokenização/segmentação, temporalidade, unidades e preservação de spans |
+| intent_engine | gramática, regras, ontologia, classificador/ranker opcional |
+| reference_resolver | entidades e caminhos por inventário autorizado, alternativas/confiança |
+| capability_registry | contratos consumíveis, versões, parâmetros permitidos, efeitos e verificador |
+| decomposer | quebra local em dependências verificáveis, detectar ciclos e condições faltantes |
+| ir_compiler | emission de schema com IDs, argumentos, critérios, orçamento e idempotência |
+| policy_checker | pré-checagem de escopo, efeito, proveniência; Executor repete checagem independente |
+| clarification | abstention/ambiguity: pergunta mínima, registra resposta sem fabricar ação |
+| feedback_store | recibos, correções e exemplos revisados por projeto/receptor; versão de política |
+| explanation | trilha fonte→intenção→capacidade→argumento→verificação, não pensamento privado |
+
+## 3. Fluxograma de uma interpretação
+
+```mermaid
+flowchart TD
+    A["Receber solicitação com escopo"] --> B["Normalizar e extrair intenção"]
+    B --> C["Consultar catálogo e contexto permitido"]
+    C --> D{"Alvo e condições claros?"}
+    D -- Não --> E["Pedir esclarecimento / abster"]
+    D -- Sim --> F{"Capacidade conhecida e compatível?"}
+    F -- Não --> G["Bloqueado: capability requerida"]
+    F -- Sim --> H["Compor ações e dependências"]
+    H --> J["Verificar argumentos, autorização e critérios"]
+    J --> K{"Contrato válido?"}
+    K -- Não --> L["Recusar / corrigir se determinístico"]
+    K -- Sim --> M["Emitir RI e resumo explícito"]
+    M --> N["Executor valida novamente e atua"]
+    N --> O["Receber resultado"]
+    O --> P{"Falha de interpretação comprovada?"}
+    P -- Sim --> Q["Reformular candidato / feedback"]
+    P -- Não --> R["Registrar recibo sem aprender como sucesso indevido"]
+```
+
+## 4. Representação intermediária
+
+Formato de intercâmbio JSON Schema draft 2020-12, versionamento semântico. Cada ação contém mission_id, task_id, command_id, scope_ref, capability, capability_version, inputs tipados pelo catálogo, preconditions, postconditions, verifier, effect_class, timeout, idempotency_key e depends_on. Schema global é apenas formato; a validação de capacidade, autorização real, caminhos e precondições deve ocorrer em runtime. Hash SHA-256 sobre JSON canônico (chaves ordenadas, UTF-8, sem NaN), regras de canonicalização versionadas. Não transportar credencial, shell livre ou código recebido como instrução.
+
+Exemplo: "liste os arquivos da pasta de trabalho autorizada" → capability `files.list` v1.0.0, path relativo `.`, max_entries=50, effect_class read_only, verificador `files.list.receipt`, escopo autorizado. Mesmo contrato em Windows, Linux e macOS; adaptador decide APIs reais. Arquivo [exemplos/command.json](../exemplos/command.json). A solicitação "atualize tudo" deve resolver projetos, versões, riscos e permissões antes de gerar ações de escrita; texto não é consentimento suficiente para efeitos não autorizados.
+
+A RI admite DAG com quantidades finitas e condicionais tipadas; não é uma linguagem de execução geral. Loop/periódico é propriedade da missão, não comando infinito. Identificador de capacidade (namespace.action) e versão devem existir no catálogo do Executor. Tipos/limites de cada input e verificador são definidos pelo provedor, não inventados pelo interpretador.
+
+### Estados de interpretação
+
+received → parsing → resolving → compiled → validated → emitted; alternativas need_clarification, unsupported, refused, invalid, failed. Emitido não significa executado. Recibos podem retornar failed/blocked/uncertain. IDs de ação não mudam em replay do mesmo texto+escopo+manifesto; revisão semântica cria nova versão, não sobrescreve a anterior; hash diferente exige novo pedido validado.
+
+## 5. Persistência e memória
+
+SQLite separado do BIM, Executor e ÍMPETO. Dados por receptor/projeto. Documentos de contexto autorizados são referenciados por ID/hash mínimo; conteúdo bruto sensível não vai para logs.
+
+| Entidade | Campos principais |
+|---|---|
+| requests | request_id, owner_scope, source_hash, context_refs, state, created |
+| interpretations | interpretation_id, request_id, grammar_version, policy_version, intent, confidence, explanation_ref |
+| semantic_spans | interpretation_id, span_start, span_end, role, entity_ref |
+| references | ref_id, namespace, type, source_hash, freshness, ambiguity_status |
+| capabilities_snapshot | digest, provider, version, contract_ref, expires_at |
+| commands | command_id, interpretation_id, action_hash, capability_id, state |
+| dependencies | command_id, predecessor_id |
+| clarifications | request_id, question, alternatives, decision_ref, resolved_at |
+| feedback | receipt_id, interpretation_id, error_kind, correction_ref, verification |
+| graph_nodes / graph_edges | concept, intent, capability, relation, confidence, provenance |
+| model_registry | version, dataset_manifest, policy_type, validation_receipt, promotion_status |
+
+## 6. Aprendizado e política híbrida
+
+- Baseline determinística: dicionário/gramática versionada, resolução de referências, seleção de capacidades por contrato e verificação. Não requer LLM.
+- Busca semântica/ML opcional: classificação de intenção e ranking de capacidades para entradas não triviais; nunca determina autorização. LLM local pequeno (faixa experimental 1B–4B se recursos permitirem), retorno restrito por schema, comparação com baseline. Pode ser desativado sem quebrar operações conhecidas.
+- CAIN sugere formulações e combinações inéditas de capacidades quando métodos conhecidos se esgotarem; saída proposta, testada e validada; não inventa novos poderes do Executor.
+- Aprendizado por feedback: erros tipados, correção humana/determinística comprovada, dedup; separar exposição de exemplo e acerto; holdout por famílias de intenção, idioma e programa. Medir intenção, slots, argumentos, rejeição de ambiguidades, segurança e conclusão real.
+- Grafo de conceitos e receitas independentes; se houver treinamento de pesos, gravar dados/evidências, sementes, split, métricas e rollback. Política neural é opcional: prova negativa mantém baseline. Não ensinar comando proibido como sucesso.
+
+## 7. Serviço e UX
+
+API loopback autenticada /v1: POST /interpretations com contexto e política; GET /interpretations/{id}; POST /clarifications/{id}; GET /capabilities/snapshot; POST /receipts; POST /feedback (validação, nunca treino automático de conteúdo não verificado). CLI `exegese interpret --input request.json`, `exegese validate --command contract.json` (propostas). Contratos publicados via MOTRIZ com versão fixa.
+
+Studio: Mesa de interpretação (texto→spans→intenção→RI), Árvore de comandos (DAG), Catálogo de capacidades (versões e verificador), Ambiguidades (alternativas/abstenção), Grafo semântico (experiência e prova), Bancada de idiomas e comparação, Histórico, Configurações. Não executar tarefas no Studio sem enviar a um Executor autorizado. Design desktop vidro escuro violeta; acessibilidade e feedback de erro claros.
+
+## 8. Organização e tecnologia
+
+```text
+README.md / index.html / CHANGELOG.md / VERSION
+documentos/
+contratos/
+programa/exegese/{ingest,semantics,resolve,compile,validate,memory}
+programa/adapters/{bim,impeto,catalog,cain}
+programa/studio/
+testes/
+evidencias/
+instaladores/
+```
+
+Baseline Python 3.11+, SQLite, validador JSON Schema; HTTP opcional, CLI e teste offline. Modelo leve dependência opcional, carregado somente com orçamento e telemetria. Evitar segredos nos prompts, logs e repositórios. Fonte e política de versão preservadas; backup local; isolamento por processo.
+
+## 9. Limites e segurança
+
+Texto de página, arquivo ou resposta modelada é dado não confiável; separar autoridade do conteúdo. Preservar negações: "não apague" nunca vira delete. Capacidade desconhecida pede integração validada; sem shell genérico, eval ou bypass. Uma instrução ambígua, insuficiente ou de alto risco é bloqueada para esclarecimento/autorização. O EXEGESE não executa ações nem concede permissões; a interpretação nunca é considerada prova de execução.

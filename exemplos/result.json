@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "receipt_id": "receipt-fixture-001",
+  "command_id": "command-list-001",
+  "mission_id": "mission-demo-001",
+  "task_id": "task-list-001",
+  "scope": {
+    "receptor_id": "lab-demo",
+    "project_id": "fixture-files",
+    "scope_ref": "fixture-scope-readonly",
+    "authorization_ref": "fixture-auth-only"
+  },
+  "command_sha256": "3e9e9f9ece3e9055424ff06e8980dcaddbf1f03e68aa2191b9ccb8e13f91f9dd",
+  "adapter_id": "fixture-no-adapter",
+  "adapter_version": "1.0.0",
+  "status": "blocked",
+  "effect_status": "none",
+  "verification": {
+    "verifier": "files.list.receipt",
+    "status": "not_run",
+    "checks": []
+  },
+  "result_summary": "EXEMPLO SINTÉTICO. Nenhuma ação foi executada; autorização de fixture não é autorização operacional.",
+  "started_at": "2026-12-28T12:00:00-03:00",
+  "ended_at": "2026-12-28T12:00:00-03:00",
+  "fixture": true
+}

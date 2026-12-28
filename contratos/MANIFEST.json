@@ -1,0 +1,9 @@
+{
+  "contract_version": "1.0.0",
+  "state": "draft",
+  "sha256": {
+    "command.schema.json": "7667559e6b7b1d2fc546a08bcee21fde13b697d25755db5a41072239b4d89b52",
+    "mission.schema.json": "cec8f4fa63eb8967e912b43329bc8d9c6b7015c969860f3c130b5b392abbf4b4",
+    "result.schema.json": "12e4cf7356dcdc3f0a00e3b42a28dacd85055c75c2fd2b397919cd55c18262ed"
+  }
+}

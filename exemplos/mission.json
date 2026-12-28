@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "mission_id": "mission-demo-001",
+  "scope": {
+    "receptor_id": "lab-demo",
+    "project_id": "fixture-files",
+    "scope_ref": "fixture-scope-readonly",
+    "authorization_ref": "fixture-auth-only"
+  },
+  "objective": "Em um workspace de teste autorizado, conferir se existe ao menos um arquivo listado, sem alterá-lo.",
+  "criteria": [
+    {
+      "predicate_id": "files.list.contains_any",
+      "arguments": {
+        "min_count": 1
+      }
+    }
+  ],
+  "allowed_capabilities": [
+    "files.list"
+  ],
+  "allowed_effects": [
+    "read_only"
+  ],
+  "budget": {
+    "max_tasks": 3,
+    "max_attempts_per_task": 2,
+    "max_duration_seconds": 300,
+    "max_concurrency": 1
+  },
+  "resume_policy": "manual",
+  "created_at": "2026-12-28T12:00:00-03:00"
+}

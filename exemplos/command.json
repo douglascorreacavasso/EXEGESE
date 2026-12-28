@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "mission_id": "mission-demo-001",
+  "task_id": "task-list-001",
+  "command_id": "command-list-001",
+  "scope": {
+    "receptor_id": "lab-demo",
+    "project_id": "fixture-files",
+    "scope_ref": "fixture-scope-readonly",
+    "authorization_ref": "fixture-auth-only"
+  },
+  "capability": "files.list",
+  "capability_version": "1.0.0",
+  "inputs": {
+    "path": ".",
+    "max_entries": 50
+  },
+  "preconditions": [
+    {
+      "predicate_id": "scope.root.authorized",
+      "arguments": {}
+    }
+  ],
+  "postconditions": [
+    {
+      "predicate_id": "files.list.receipt",
+      "arguments": {
+        "max_entries": 50
+      }
+    }
+  ],
+  "verifier": "files.list.receipt",
+  "effect_class": "read_only",
+  "timeout_seconds": 30,
+  "idempotency_key": "fixture-list-001",
+  "depends_on": []
+}
