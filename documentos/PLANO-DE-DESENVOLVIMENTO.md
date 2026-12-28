@@ -37,3 +37,7 @@ Bateria inicial proposta: 120 solicitações (30 famílias × 4 variações), in
 ## Pronto para promoção
 
 Contrato independente e compatível, dados/proveniência preservados; testes negativos e replay, e2e real, UI com evidência, instalação única e rollback testados quando aplicável; aprovação de PR/CI. Atualizar docs a cada rodada com limitações e exemplos reais, sem confundir código com tela ou treino com regra.
+
+## Checkpoint D1 — candidato local
+
+Primeiros comandos e persistência; interpretação aberta, catálogo dinâmico, ambiguidade semântica, modelos locais e integração BIM/CAIN pendentes. Evidência: [VERIFICACAO-D1.md](VERIFICACAO-D1.md). Próxima rodada: DAG/lease/reconciliação, gramática tipada mais ampla e adaptador Windows em laboratório autorizado, sem afirmar suporte antes da prova.

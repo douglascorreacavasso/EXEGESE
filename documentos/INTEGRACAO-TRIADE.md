@@ -90,3 +90,7 @@ Os marcos são metas, não percentuais de maturação. Seguir PTSA: cada ciclo v
 - [Executor Universal](https://github.com/douglascorreacavasso/EXECUTOR-UNIVERSAL)
 - Histórico e decisões: acompanhar CHANGELOG nos três repositórios e a ficha da DOCUMENTAÇÃO BASE.
 - O conjunto de schemas e fixtures de contrato é replicado de forma idêntica nas pastas de cada projeto, sob versão e hash de referência; não editar versões divergentes silenciosamente.
+
+## Checkpoint D1
+
+Integração via funções locais e contratos 1.0.0. Três bancos independentes. Critérios listagem/hash, recibo correlacionado à missão e validação de evidência; 15 testes integrados aprovados. Sem CAIN, BIM ou Gerente operacional ainda. [Perfil](../contratos/PERFIL-D1.md) · [prova](VERIFICACAO-D1.md).

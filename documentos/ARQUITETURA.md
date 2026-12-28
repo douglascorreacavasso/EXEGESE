@@ -146,3 +146,28 @@ Baseline Python 3.11+, SQLite, validador JSON Schema; HTTP opcional, CLI e teste
 ## 9. Limites e segurança
 
 Texto de página, arquivo ou resposta modelada é dado não confiável; separar autoridade do conteúdo. Preservar negações: "não apague" nunca vira delete. Capacidade desconhecida pede integração validada; sem shell genérico, eval ou bypass. Uma instrução ambígua, insuficiente ou de alto risco é bloqueada para esclarecimento/autorização. O EXEGESE não executa ações nem concede permissões; a interpretação nunca é considerada prova de execução.
+
+## Implementação parcial D1
+
+Gramática determinística PT-BR converte duas instruções em comandos tipados com capacidades, pré/pós-condições, verificador e chave estável; registra interpretações por escopo.
+
+Primeiros comandos e persistência; interpretação aberta, catálogo dinâmico, ambiguidade semântica, modelos locais e integração BIM/CAIN pendentes.
+
+```mermaid
+flowchart TD
+ A[Missão e critérios autorizados] --> B[ÍMPETO: fila persistente]
+ B --> C[EXEGESE: comando tipado]
+ C --> D[Executor: política local]
+ D --> E{Ação permitida?}
+ E -->|Sim| F[Leitura real e verificação]
+ E -->|Não| G[Falha ou bloqueio]
+ F --> H[Recibo e evidência]
+ H --> I[ÍMPETO confere critério]
+ G --> J[Marca incompleta]
+ I --> K{Tarefas restantes?}
+ J --> K
+ K -->|Sim| B
+ K -->|Não| L[Concluída ou incompleta]
+```
+
+Cada módulo grava SQLite próprio, sem fusão; callbacks locais e sem transporte externo autenticado.
