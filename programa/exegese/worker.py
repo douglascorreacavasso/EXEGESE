@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 from .core import Interpreter,ClarificationRequired,available
+from .learning import LearningInterpreter
 from .protocolo import canonical,digest,validate
 from .wire import MAX_WIRE,load,response
 
@@ -18,7 +19,7 @@ def handle(req,config):
             return response(req,"ok",{"catalog":available(m,config["catalog"])})
         if op!="translate" or set(a)!={"task_id","instruction","depends_on"} or not isinstance(a["depends_on"],list):
             raise PermissionError("operação não permitida")
-        x=Interpreter(config["db"],executor_catalog=config["catalog"])
+        x=(LearningInterpreter(config["db"],config["learning_db"],executor_catalog=config["catalog"]) if "learning_db" in config else Interpreter(config["db"],executor_catalog=config["catalog"]))
         try: command=x.translate(m,a["task_id"],a["instruction"],a["depends_on"])
         finally: x.close()
         return response(req,"ok",{"command":command})
@@ -30,7 +31,7 @@ def handle(req,config):
 def main():
     p=argparse.ArgumentParser();p.add_argument("--config",required=True);a=p.parse_args()
     config=json.loads(Path(a.config).read_text(encoding="utf-8"))
-    if type(config) is not dict or set(config)!={"mission","db","catalog"} or not isinstance(config["catalog"],dict):
+    if type(config) is not dict or set(config) not in ({"mission","db","catalog"},{"mission","db","catalog","learning_db"}) or not isinstance(config["catalog"],dict):
         return 2
     try:
         req=load(sys.stdin.buffer.read(MAX_WIRE+1))

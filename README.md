@@ -1,14 +1,17 @@
 # EXEGESE — Interpretador Universal de Comandos
 
-**Versão candidata:** 0.1.0-d4.candidate.1 · 28/12/2026  
+**Versão candidata:** 0.1.0-d5.candidate.1 · 28/12/2026  
 **Direção:** Douglas Corrêa Cavasso  
-**Estado:** quarto piloto funcional local com processos separados, somente leitura, não homologado.
+**Estado:** quinto piloto funcional em Linux, aprendizado especializado e processos separados; não homologado.
 
 EXEGESE transforma intenções humanas, solicitações do BIM e tarefas do ÍMPETO em contratos de ação tipados, explícitos, verificáveis e independentes de sistema operacional. Ele compreende e prepara; não executa nem escolhe os objetivos globais.
 
 - [Arquitetura e requisitos](documentos/ARQUITETURA.md)
 - [Plano e testes](documentos/PLANO-DE-DESENVOLVIMENTO.md)
 - [Integração entre os três programas](documentos/INTEGRACAO-TRIADE.md)
+- [Arquitetura e diagramas em Word](documentos/ARQUITETURA-D5.docx)
+- [Perfil de execução D5](contratos/PERFIL-D5.md)
+- [Evidência de testes D5](documentos/VERIFICACAO-D5.md)
 - [Perfil de execução D4](contratos/PERFIL-D4.md)
 - [Evidência de testes D4](documentos/VERIFICACAO-D4.md)
 - [Perfil de execução D3](contratos/PERFIL-D3.md)
@@ -47,3 +50,9 @@ Gramática ainda fechada e determinística. Sem modelo local, sem interpretaçã
 Worker local independente recebe somente operações de catálogo e tradução versionadas, confere missão da configuração local e devolve comando tipado ou estado de erro. Banco de interpretações permanece externo ao ÍMPETO.
 
 Gramática D3 preservada; não é NL aberta, ainda sem LLM ou treinamento neural. Configuração do catálogo por operador/cliente local a partir de resposta comprovadamente correlacionada; Executor ainda valida a política.
+
+## Piloto D5
+
+Memória independente de aliases exatos confirmados por operador e recibo de comando canônico, com revalidação de autorização e catálogo a cada uso; worker permite configurar banco de aprendizado local opcional.
+
+Sem aprendizado livre de linguagem, sem generalização neural ou alteração automática de gramática. Teach local explícito, não exposto no RPC.

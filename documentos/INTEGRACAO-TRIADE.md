@@ -106,3 +106,7 @@ Busca dinâmica end-to-end com critérios e orçamento, proposta de ordenação 
 ## Checkpoint D4
 
 Processos locais distintos, envelopes JSON 1.0.0 e hash correlacionado; autorização do Executor local. Experiência de busca opt-in com feedback revalidado em banco separado. 60 testes integrados aprovados. [Perfil](../contratos/PERFIL-D4.md) · [Prova](VERIFICACAO-D4.md). Sem API real CAIN/BIM.
+
+## Checkpoint D5
+
+Busca textual, experiência de metas, correção explícita de aliases e memória operacional separada. Config local opcional learning_db e processos independentes. 65 testes integrados aprovados. [Perfil](../contratos/PERFIL-D5.md) · [Prova](VERIFICACAO-D5.md) · [Word](ARQUITETURA-D5.docx).

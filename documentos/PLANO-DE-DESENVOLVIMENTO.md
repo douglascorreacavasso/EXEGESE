@@ -53,3 +53,7 @@ Gramática ainda fechada e determinística. Sem modelo local, sem interpretaçã
 ## Checkpoint D4 — candidato local
 
 Gramática D3 preservada; não é NL aberta, ainda sem LLM ou treinamento neural. Configuração do catálogo por operador/cliente local a partir de resposta comprovadamente correlacionada; Executor ainda valida a política. [Evidências](VERIFICACAO-D4.md). Próximo corte: conector real do portfólio com autorização/configuração explícita, ampliar classes de missões e exploração, testar classificação de erros de interpretação e aprendizagem independente. Preparar adaptador Windows em ambiente apropriado e homologar antes de declarar suporte.
+
+## Checkpoint D5
+
+Sem aprendizado livre de linguagem, sem generalização neural ou alteração automática de gramática. Teach local explícito, não exposto no RPC. [Evidências](VERIFICACAO-D5.md). Próxima rodada: preparar conector de propostas real do portfólio, mais metas verificáveis, adaptador Windows em ambiente apropriado. Gate documental: documento de Word com diagramas desenhados e conferidos em cada versão de arquitetura, junto do README e Markdown técnico.

@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.1.0-d5.candidate.1 — 28/12/2026
+
+- Memória independente de aliases exatos confirmados por operador e recibo de comando canônico, com revalidação de autorização e catálogo a cada uso; worker permite configurar banco de aprendizado local opcional.
+- 16 novos testes e 107 regressões: 123/123.
+- Arquitetura Word com desenhos visuais passa a ser entregável obrigatório por versão.
+
 ## 0.1.0-d4.candidate.1 — 28/12/2026
 
 - Worker local independente recebe somente operações de catálogo e tradução versionadas, confere missão da configuração local e devolve comando tipado ou estado de erro. Banco de interpretações permanece externo ao ÍMPETO.
