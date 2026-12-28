@@ -57,3 +57,9 @@ Gramática D3 preservada; não é NL aberta, ainda sem LLM ou treinamento neural
 ## Checkpoint D5
 
 Sem aprendizado livre de linguagem, sem generalização neural ou alteração automática de gramática. Teach local explícito, não exposto no RPC. [Evidências](VERIFICACAO-D5.md). Próxima rodada: preparar conector de propostas real do portfólio, mais metas verificáveis, adaptador Windows em ambiente apropriado. Gate documental: documento de Word com diagramas desenhados e conferidos em cada versão de arquitetura, junto do README e Markdown técnico.
+
+## Checkpoint D6
+
+34 testes próprios, 6 novos. Cláusulas com literal contendo ponto e vírgula, orçamento, IDs, catálogo, autorização e ambiguidade. Worker real retorna prévia sem recibos de execução.
+
+Próximo: converter prévia validada em proposta de DAG sob novo gate de autorização; testar maior variedade de linguagem e mecanismos de esclarecimento. [Provas](VERIFICACAO-D6.md). [Arquitetura Word](ARQUITETURA-D6.docx).

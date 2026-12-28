@@ -110,3 +110,9 @@ Processos locais distintos, envelopes JSON 1.0.0 e hash correlacionado; autoriza
 ## Checkpoint D5
 
 Busca textual, experiência de metas, correção explícita de aliases e memória operacional separada. Config local opcional learning_db e processos independentes. 65 testes integrados aprovados. [Perfil](../contratos/PERFIL-D5.md) · [Prova](VERIFICACAO-D5.md) · [Word](ARQUITETURA-D5.docx).
+
+## D6 — integração e fronteiras
+
+Gramática de contagem de linhas e prévia de sequência explícita com 2 a 8 cláusulas; validação integral, cadeia de dependências e nenhum despacho implícito.
+
+O ÍMPETO mantém o pool/cursor, o EXEGESE interpreta ou retorna prévia explícita, o Executor aplica política independente. CainProvider só ordena nomes do pool na primeira descoberta, quando não houver experiência anterior; opt-in, fallback D4, teste double HTTP local. Nenhuma alteração de missão ou execução por CAIN. Ver [perfil](../contratos/PERFIL-D6.md).

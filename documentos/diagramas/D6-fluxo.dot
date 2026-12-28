@@ -1,0 +1,8 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.13",nodesep="0.28",ranksep="0.32",fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",fillcolor="#EAF2F5",color="#476675",fontname="DejaVu Sans",fontsize=12,margin="0.14,0.08"];
+edge [color="#476675",fontname="DejaVu Sans",fontsize=10,arrowsize=.7];
+
+  a[label="Receber comando ou sequência"]; q[label="Prévia de sequência?",shape=diamond,fillcolor="#FFF0D1"]; b[label="Separar cláusulas fora de aspas"]; c[label="Validar IDs, limite e cadeia"]; d[label="Traduzir pela gramática e catálogo"]; v[label="Todos válidos?",shape=diamond,fillcolor="#FFF0D1"]; no[label="Recusar / esclarecer\nnenhuma prévia",fillcolor="#F4E4E4"]; ok[label="Devolver comandos tipados\nsem execução",fillcolor="#D9EFE0"]; one[label="Tradução normal + alias ensinado"];
+  a->q; q->b[label="sim"]; b->c->d->v; q->one[label="não"]; one->v; v->ok[label="sim"]; v->no[label="não"];
+}

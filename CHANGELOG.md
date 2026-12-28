@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.1.0-d6.candidate.1 — 28/12/2026
+
+- Gramática de contagem de linhas e prévia de sequência explícita com 2 a 8 cláusulas; validação integral, cadeia de dependências e nenhum despacho implícito.
+- 17 testes novos + 123 regressões: 140/140.
+- Word D6 e fontes DOT publicados no candidato, preservando D5.
+
 ## 0.1.0-d5.candidate.1 — 28/12/2026
 
 - Memória independente de aliases exatos confirmados por operador e recibo de comando canônico, com revalidação de autorização e catálogo a cada uso; worker permite configurar banco de aprendizado local opcional.

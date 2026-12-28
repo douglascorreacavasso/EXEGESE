@@ -276,3 +276,27 @@ flowchart TD
 ```
 
 [Documento Word com diagramas](ARQUITETURA-D5.docx) · [Perfil](../contratos/PERFIL-D5.md) · [Prova](VERIFICACAO-D5.md). A cada revisão de arquitetura, atualizar os fluxogramas e desenhos visuais no Word, não somente texto Mermaid.
+
+## D6 — alterações de arquitetura
+
+Gramática de contagem de linhas e prévia de sequência explícita com 2 a 8 cláusulas; validação integral, cadeia de dependências e nenhum despacho implícito.
+
+```mermaid
+flowchart TD
+    A[Missão e limites autorizados] --> B[Seed: listagem comprovada]
+    B --> C[Pool ordenado persistido]
+    C --> D[Ativar próxima onda sob lease]
+    D --> X[EXEGESE traduz ação tipada]
+    X --> E[Executor verifica política e observa duas vezes]
+    E --> R[Recibo e evidência]
+    R --> V{Critério comprovado?}
+    V -->|Sim| F[Concluir e dispensar restantes]
+    V -->|Não| W{Onda terminal e pool restante?}
+    W -->|Sim| D
+    W -->|Não| G[Continuar onda ou fechar incompleto]
+    H[CAIN opt-in: sugestão validada] -.-> C
+    L[Experiência comprovada] --> C
+```
+
+
+[Documento Word com desenhos D6](ARQUITETURA-D6.docx); fontes [componentes](diagramas/D6-componentes.dot) e [fluxo](diagramas/D6-fluxo.dot). [Perfil](../contratos/PERFIL-D6.md).
