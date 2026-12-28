@@ -1,6 +1,6 @@
 # EXEGESE — roadmap e plano de validação
 
-Estado: roadmap histórico D0; checkpoints D1, D2 e D3 ao final (candidatos testados localmente).
+Estado: roadmap histórico D0; checkpoints D1, D2, D3 e D4 ao final (candidatos testados localmente).
 
 | Rodada | Entrega | Gate |
 |---|---|---|
@@ -49,3 +49,7 @@ Interpretação fechada de quatro formas de frase para três capacidades; resolu
 ## Checkpoint D3 — candidato local
 
 Gramática ainda fechada e determinística. Sem modelo local, sem interpretação aberta, sem resolução de referência ambígua por IA. [Evidências](VERIFICACAO-D3.md). Próximo corte: envelopes de proposta e de feedback por receptor, ampliação de metas verificáveis e integração real em laboratório com CAIN/BIM, homologação Windows em ambiente apropriado.
+
+## Checkpoint D4 — candidato local
+
+Gramática D3 preservada; não é NL aberta, ainda sem LLM ou treinamento neural. Configuração do catálogo por operador/cliente local a partir de resposta comprovadamente correlacionada; Executor ainda valida a política. [Evidências](VERIFICACAO-D4.md). Próximo corte: conector real do portfólio com autorização/configuração explícita, ampliar classes de missões e exploração, testar classificação de erros de interpretação e aprendizagem independente. Preparar adaptador Windows em ambiente apropriado e homologar antes de declarar suporte.

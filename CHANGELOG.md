@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.1.0-d4.candidate.1 — 28/12/2026
+
+- Worker local independente recebe somente operações de catálogo e tradução versionadas, confere missão da configuração local e devolve comando tipado ou estado de erro. Banco de interpretações permanece externo ao ÍMPETO.
+- 28 novos testes e 79 regressões funcionais aprovados: 107/107.
+- Envelope D4 versionado, schemas D0 intactos. Candidato sem homologação externa.
+
 ## 0.1.0-d3.candidate.1 — 28/12/2026
 
 - Mais formas explícitas de instrução PT-BR, normalização de verbos sem mudar nome do arquivo, erro de esclarecimento com exemplos, quarta capacidade files.text_count.

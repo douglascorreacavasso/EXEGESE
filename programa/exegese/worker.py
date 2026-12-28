@@ -1,0 +1,43 @@
+"""Worker EXEGESE: um envelope stdin, uma resposta stdout, sem rede."""
+import argparse
+import json
+import sys
+from pathlib import Path
+from .core import Interpreter,ClarificationRequired,available
+from .protocolo import canonical,digest,validate
+from .wire import MAX_WIRE,load,response
+
+def handle(req,config):
+    m=config["mission"]
+    validate("mission",m)
+    if req["kind"]!="rpc.request" or req["service"]!="exegese" or req["mission_sha256"]!=digest(m):
+        return response(req,"denied",{})
+    op,a=req["operation"],req["arguments"]
+    try:
+        if op=="catalog" and a=={}:
+            return response(req,"ok",{"catalog":available(m,config["catalog"])})
+        if op!="translate" or set(a)!={"task_id","instruction","depends_on"} or not isinstance(a["depends_on"],list):
+            raise PermissionError("operação não permitida")
+        x=Interpreter(config["db"],executor_catalog=config["catalog"])
+        try: command=x.translate(m,a["task_id"],a["instruction"],a["depends_on"])
+        finally: x.close()
+        return response(req,"ok",{"command":command})
+    except ClarificationRequired: return response(req,"clarify",{})
+    except PermissionError: return response(req,"denied",{})
+    except (ValueError,TypeError,KeyError): return response(req,"invalid",{})
+    except Exception: return response(req,"unavailable",{})
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--config",required=True);a=p.parse_args()
+    config=json.loads(Path(a.config).read_text(encoding="utf-8"))
+    if type(config) is not dict or set(config)!={"mission","db","catalog"} or not isinstance(config["catalog"],dict):
+        return 2
+    try:
+        req=load(sys.stdin.buffer.read(MAX_WIRE+1))
+        if req["kind"]!="rpc.request": return 2
+        res=handle(req,config)
+        sys.stdout.buffer.write(canonical(res).encode("utf-8"))
+    except Exception: return 2
+    return 0
+
+if __name__=="__main__":raise SystemExit(main())

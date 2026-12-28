@@ -1,14 +1,16 @@
 # EXEGESE — Interpretador Universal de Comandos
 
-**Versão candidata:** 0.1.0-d3.candidate.1 · 28/12/2026  
+**Versão candidata:** 0.1.0-d4.candidate.1 · 28/12/2026  
 **Direção:** Douglas Corrêa Cavasso  
-**Estado:** terceiro piloto funcional local em candidato, somente leitura, não homologado.
+**Estado:** quarto piloto funcional local com processos separados, somente leitura, não homologado.
 
 EXEGESE transforma intenções humanas, solicitações do BIM e tarefas do ÍMPETO em contratos de ação tipados, explícitos, verificáveis e independentes de sistema operacional. Ele compreende e prepara; não executa nem escolhe os objetivos globais.
 
 - [Arquitetura e requisitos](documentos/ARQUITETURA.md)
 - [Plano e testes](documentos/PLANO-DE-DESENVOLVIMENTO.md)
 - [Integração entre os três programas](documentos/INTEGRACAO-TRIADE.md)
+- [Perfil de execução D4](contratos/PERFIL-D4.md)
+- [Evidência de testes D4](documentos/VERIFICACAO-D4.md)
 - [Perfil de execução D3](contratos/PERFIL-D3.md)
 - [Evidência de testes D3](documentos/VERIFICACAO-D3.md)
 - [Levantamento de integração](documentos/PORTFOLIO-D3.md)
@@ -39,3 +41,9 @@ Interpretação fechada de quatro formas de frase para três capacidades; resolu
 Mais formas explícitas de instrução PT-BR, normalização de verbos sem mudar nome do arquivo, erro de esclarecimento com exemplos, quarta capacidade files.text_count.
 
 Gramática ainda fechada e determinística. Sem modelo local, sem interpretação aberta, sem resolução de referência ambígua por IA.
+
+## Piloto D4
+
+Worker local independente recebe somente operações de catálogo e tradução versionadas, confere missão da configuração local e devolve comando tipado ou estado de erro. Banco de interpretações permanece externo ao ÍMPETO.
+
+Gramática D3 preservada; não é NL aberta, ainda sem LLM ou treinamento neural. Configuração do catálogo por operador/cliente local a partir de resposta comprovadamente correlacionada; Executor ainda valida a política.

@@ -102,3 +102,7 @@ Integração via funções locais e contratos 1.0.0. Três bancos independentes.
 ## Checkpoint D3
 
 Busca dinâmica end-to-end com critérios e orçamento, proposta de ordenação sem autoridade, hash verificado e alternativas dispensadas. 46 testes integrados. [Levantamento de programas existentes](PORTFOLIO-D3.md) · [perfil](../contratos/PERFIL-D3.md) · [prova](VERIFICACAO-D3.md).
+
+## Checkpoint D4
+
+Processos locais distintos, envelopes JSON 1.0.0 e hash correlacionado; autorização do Executor local. Experiência de busca opt-in com feedback revalidado em banco separado. 60 testes integrados aprovados. [Perfil](../contratos/PERFIL-D4.md) · [Prova](VERIFICACAO-D4.md). Sem API real CAIN/BIM.
