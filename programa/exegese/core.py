@@ -1,24 +1,46 @@
-"""Interpretador determinístico PT-BR; não executa nem autoriza ações."""
+"""Interpretador determinístico PT-BR com catálogo tipado; não executa ações."""
 import json
 import re
 import sqlite3
 from .protocolo import canonical, digest, validate
 
 NAME = r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}"
+CAPABILITIES = {
+    "files.list": {"version": "1.0.0", "effect": "read_only"},
+    "files.sha256": {"version": "1.0.0", "effect": "read_only"},
+    "files.stat": {"version": "1.0.0", "effect": "read_only"},
+}
 
-def interpret(mission, task_id, instruction, depends_on=()):
+def available(mission, executor_catalog=None):
+    """Interseção de autorização e disponibilidade declarada, nunca concessão."""
+    validate("mission", mission)
+    if "read_only" not in mission["allowed_effects"]:
+        return {}
+    return {cap: meta.copy() for cap, meta in CAPABILITIES.items()
+            if cap in mission["allowed_capabilities"] and
+            (executor_catalog is None or executor_catalog.get(cap) == meta)}
+
+
+def interpret(mission, task_id, instruction, depends_on=(), *, executor_catalog=None):
     validate("mission", mission)
     text = instruction.strip()
     if text == "listar arquivos":
         cap, inputs = "files.list", {"path": ".", "max_entries": 50}
+    elif (m := re.fullmatch(r"listar até ([1-9]|[1-4][0-9]|50) arquivos", text)):
+        cap, inputs = "files.list", {"path": ".", "max_entries": int(m.group(1))}
+    elif (m := re.fullmatch(r"verificar tamanho de (" + NAME + ")", text)):
+        cap, inputs = "files.stat", {"path": m.group(1)}
     elif (m := re.fullmatch(r"calcular sha256 de (" + NAME + ")", text)):
         cap, inputs = "files.sha256", {"path": m.group(1)}
     else:
         raise ValueError("instrução ambígua ou capacidade não implementada")
-    if cap not in mission["allowed_capabilities"] or "read_only" not in mission["allowed_effects"]:
+    if cap not in available(mission, executor_catalog):
         raise PermissionError("capacidade/efeito fora da missão")
+    deps = list(depends_on)
+    if task_id in deps or len(set(deps)) != len(deps):
+        raise ValueError("dependência própria ou duplicada")
     verifier = cap + ".receipt"
-    ident = digest([mission["scope"], mission["mission_id"], task_id, cap, inputs, list(depends_on)])
+    ident = digest([mission["scope"], mission["mission_id"], task_id, cap, inputs, deps])
     command = {
         "schema_version": "1.0.0", "mission_id": mission["mission_id"], "task_id": task_id,
         "command_id": "cmd-" + ident, "scope": mission["scope"].copy(), "capability": cap,
@@ -27,13 +49,14 @@ def interpret(mission, task_id, instruction, depends_on=()):
         "postconditions": [{"predicate_id": verifier, "arguments": inputs.copy()}],
         "verifier": verifier, "effect_class": "read_only",
         "timeout_seconds": min(30, mission["budget"]["max_duration_seconds"]),
-        "idempotency_key": "idem-" + ident, "depends_on": list(depends_on),
+        "idempotency_key": "idem-" + ident, "depends_on": deps,
     }
     validate("command", command)
     return command
 
 class Interpreter:
-    def __init__(self, db_path):
+    def __init__(self, db_path, *, executor_catalog=None):
+        self.catalog = json.loads(canonical(executor_catalog)) if executor_catalog is not None else None
         self.db = sqlite3.connect(db_path)
         self.db.execute("CREATE TABLE IF NOT EXISTS interpretations (id TEXT PRIMARY KEY, mission TEXT NOT NULL, command TEXT NOT NULL)")
         self.db.commit()
@@ -42,7 +65,7 @@ class Interpreter:
         self.db.close()
 
     def translate(self, mission, task_id, instruction, depends_on=()):
-        cmd = interpret(mission, task_id, instruction, depends_on)
+        cmd = interpret(mission, task_id, instruction, depends_on, executor_catalog=self.catalog)
         key = digest([cmd["scope"], cmd["mission_id"], task_id])
         value = canonical(cmd)
         mission_hash = digest(mission)

@@ -1,6 +1,6 @@
 # EXEGESE — roadmap e plano de validação
 
-Estado: proposta; testes de runtime não executados.
+Estado: roadmap histórico D0; checkpoints D1 e D2 ao final (candidatos testados localmente).
 
 | Rodada | Entrega | Gate |
 |---|---|---|
@@ -41,3 +41,7 @@ Contrato independente e compatível, dados/proveniência preservados; testes neg
 ## Checkpoint D1 — candidato local
 
 Primeiros comandos e persistência; interpretação aberta, catálogo dinâmico, ambiguidade semântica, modelos locais e integração BIM/CAIN pendentes. Evidência: [VERIFICACAO-D1.md](VERIFICACAO-D1.md). Próxima rodada: DAG/lease/reconciliação, gramática tipada mais ampla e adaptador Windows em laboratório autorizado, sem afirmar suporte antes da prova.
+
+## Checkpoint D2 — candidato local
+
+Interpretação fechada de quatro formas de frase para três capacidades; resolução semântica aberta e modelo local não implementados. Futuro: interface de propostas CAIN que não possa conceder capacidade nem substituir política. [Evidência D2](VERIFICACAO-D2.md). Próximo corte: ampliar descoberta de tarefas e capacidades, ensaios com alternativas autorizadas e interfaces independentes para BIM e CAIN. Preparar e validar adaptador Windows em ambiente físico apropriado antes de afirmar suporte.

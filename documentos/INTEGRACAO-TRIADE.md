@@ -94,3 +94,7 @@ Os marcos são metas, não percentuais de maturação. Seguir PTSA: cada ciclo v
 ## Checkpoint D1
 
 Integração via funções locais e contratos 1.0.0. Três bancos independentes. Critérios listagem/hash, recibo correlacionado à missão e validação de evidência; 15 testes integrados aprovados. Sem CAIN, BIM ou Gerente operacional ainda. [Perfil](../contratos/PERFIL-D1.md) · [prova](VERIFICACAO-D1.md).
+
+## Checkpoint D2
+
+ÍMPETO envia dependências e comprova critérios; EXEGESE aceita catálogo do Executor e usa a interseção com autorização; Executor exige recibos predecessores e fornece lookup. 30 testes integrados, incluindo duas quedas de subprocesso. A autorização não muda e bancos continuam separados. [Perfil D2](../contratos/PERFIL-D2.md) · [verificação](VERIFICACAO-D2.md).

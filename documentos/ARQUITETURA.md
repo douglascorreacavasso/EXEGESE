@@ -1,6 +1,6 @@
 # EXEGESE — Arquitetura de software e linguagem intermediária
 
-**Design v0.1.0-draft.1 | 28/12/2026 | Estado: proposto.**
+**Design v0.1.0-draft.1 | 28/12/2026 | Estado: design original (D0); implementações parciais D1/D2 abaixo.**
 
 ## 1. Responsabilidade
 
@@ -171,3 +171,32 @@ flowchart TD
 ```
 
 Cada módulo grava SQLite próprio, sem fusão; callbacks locais e sem transporte externo autenticado.
+
+## Implementação parcial D2
+
+Catálogo de capacidades/versionamento, interseção com disponibilidade declarada do Executor, terceira capacidade files.stat, listagem com limite explícito e dependências no comando.
+
+Interpretação fechada de quatro formas de frase para três capacidades; resolução semântica aberta e modelo local não implementados. Futuro: interface de propostas CAIN que não possa conceder capacidade nem substituir política.
+
+```mermaid
+flowchart TD
+ A[Missão autorizada e critérios] --> B[ÍMPETO gera DAG e valida ciclos]
+ B --> C[Lease e fila de tarefas prontas]
+ C --> D[EXEGESE: interseção de catálogo e comando tipado]
+ D --> E[Journal registra comando e tentativa]
+ E --> F[Executor: política e predecessores]
+ F --> G[Observação read-only e recibo SQLite]
+ G --> H{Recibo recebido?}
+ H -->|Sim| I[ÍMPETO verifica critério e evidência]
+ H -->|Não| J[Consulta por chave e hash]
+ J -->|Encontrado| I
+ J -->|Ausente e orçamento| E
+ J -->|Esgotado| K[Incerteza ou bloqueio]
+ I --> L[Atualiza tarefa com token vigente]
+ K --> L
+ L --> M{Próxima tarefa pronta?}
+ M -->|Sim| C
+ M -->|Não| N[Concluída, incompleta ou cancelada]
+```
+
+Ver [perfil operacional](../contratos/PERFIL-D2.md) e [verificação](VERIFICACAO-D2.md).
