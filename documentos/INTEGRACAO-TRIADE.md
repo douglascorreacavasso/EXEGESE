@@ -128,3 +128,9 @@ Cada missão tem orçamento e configuração próprios. Prévia de DAG não exec
 Compilação de critérios estáticos em prévia de DAG tipada, política opcional de listagem antes dos demais critérios e gramática de métricas agregadas.
 
 Carteira com teto de passos reservado por missão, sem controle físico de CPU/RAM. Prévia automática de critérios não concede autoridade: gate e verificador permanecem. Executor retorna métricas agregadas sem texto bruto. CAIN opt-in por envelope, sem modelo real. [Perfil D8](../contratos/PERFIL-D8.md).
+
+## D9 — integração
+
+Diagnóstico tipado e correlacionado de critérios incompletos, inválidos ou não suportados; sem preencher ou executar automaticamente.
+
+ÍMPETO supervisiona o orçamento e pode cancelar cooperativamente; missão com critério incompleto recebe diagnóstico correlacionado pelo EXEGESE, sem alteração da autorização. Correção demanda novo plano e gate. Executor mantém política e adaptador POSIX; a sonda nativa Windows não participa do RPC e permanece isolada. Sem integração BIM/CAIN real. [Perfil D9](../contratos/PERFIL-D9.md).

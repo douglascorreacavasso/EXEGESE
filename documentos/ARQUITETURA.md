@@ -336,3 +336,21 @@ flowchart TD
 ```
 
 [Word](ARQUITETURA-D8.docx), fontes [componentes](diagramas/D8-componentes.dot), [fluxograma](diagramas/D8-fluxo.dot) e [perfil](../contratos/PERFIL-D8.md).
+
+## D9 — mudanças de arquitetura
+
+Diagnóstico tipado e correlacionado de critérios incompletos, inválidos ou não suportados; sem preencher ou executar automaticamente.
+
+```mermaid
+flowchart TD
+ A[Consulta de diagnóstico] --> B[Validar contrato e catálogo]
+ B --> C[Inspecionar slots e orçamento]
+ C --> D{Problemas?}
+ D -->|Sim| E[Retornar índices, códigos, campos]
+ E --> F[Operador revisa nova missão]
+ D -->|Não| G[Ready, sem comandos]
+ G --> H[Prévia D8 separada]
+ H --> I[Gate ÍMPETO]
+```
+
+[Word](ARQUITETURA-D9.docx), fontes [componentes](diagramas/D9-componentes.dot), [fluxograma](diagramas/D9-fluxo.dot) e [perfil](../contratos/PERFIL-D9.md).

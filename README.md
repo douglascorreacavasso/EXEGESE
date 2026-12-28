@@ -1,6 +1,6 @@
 # EXEGESE — Interpretador Universal de Comandos
 
-**Versão candidata:** 0.1.0-d8.candidate.1 · 28/12/2026  
+**Versão candidata:** 0.1.0-d9.candidate.1 · 28/12/2026  
 **Direção:** Douglas Corrêa Cavasso  
 **Estado:** quinto piloto funcional em Linux, aprendizado especializado e processos separados; não homologado.
 
@@ -9,9 +9,9 @@ EXEGESE transforma intenções humanas, solicitações do BIM e tarefas do ÍMPE
 - [Arquitetura e requisitos](documentos/ARQUITETURA.md)
 - [Plano e testes](documentos/PLANO-DE-DESENVOLVIMENTO.md)
 - [Integração entre os três programas](documentos/INTEGRACAO-TRIADE.md)
-- [Arquitetura e diagramas em Word](documentos/ARQUITETURA-D8.docx)
-- [Perfil de execução D8](contratos/PERFIL-D8.md)
-- [Evidência de testes D8](documentos/VERIFICACAO-D8.md)
+- [Arquitetura e diagramas em Word](documentos/ARQUITETURA-D9.docx)
+- [Perfil de execução D9](contratos/PERFIL-D9.md)
+- [Evidência de testes D9](documentos/VERIFICACAO-D9.md)
 - [Perfil de execução D4](contratos/PERFIL-D4.md)
 - [Evidência de testes D4](documentos/VERIFICACAO-D4.md)
 - [Perfil de execução D3](contratos/PERFIL-D3.md)
@@ -74,3 +74,11 @@ Prévia integral de DAG declarativo com 1–16 passos, bifurcação, verificaç�
 Compilação de critérios estáticos em prévia de DAG tipada, política opcional de listagem antes dos demais critérios e gramática de métricas agregadas.
 
 181 testes locais, candidato. [Word com desenhos](documentos/ARQUITETURA-D8.docx), [evidência](documentos/VERIFICACAO-D8.md), [perfil](contratos/PERFIL-D8.md). Sem homologação externa.
+
+## Piloto D9
+
+Diagnóstico tipado e correlacionado de critérios incompletos, inválidos ou não suportados; sem preencher ou executar automaticamente.
+
+52 testes próprios, 6 novos. Diagnóstico pronto coincide com prévia válida; lista campos faltantes e inválidos, detecta extras sem ecoar seus nomes, predicado desconhecido, catálogo ausente, seed ambíguo e orçamento insuficiente. Corrigir argumento sem capacidade não cria autorização. Missão permanece imutável e nenhum comando é emitido pelo diagnóstico.
+
+[Word D9](documentos/ARQUITETURA-D9.docx) · [Perfil D9](contratos/PERFIL-D9.md) · [Evidência D9](documentos/VERIFICACAO-D9.md). Candidato, não homologado.

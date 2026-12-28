@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.1.0-d9.candidate.1 — 28/12/2026
+
+- Diagnóstico tipado e correlacionado de critérios incompletos, inválidos ou não suportados; sem preencher ou executar automaticamente.
+- 20 novos testes + 181 regressões: 201/201.
+- Word D9, fontes DOT e perfil D9 versionados; D8 preservado.
+
 ## 0.1.0-d8.candidate.1 — 28/12/2026
 
 - Compilação de critérios estáticos em prévia de DAG tipada, política opcional de listagem antes dos demais critérios e gramática de métricas agregadas.

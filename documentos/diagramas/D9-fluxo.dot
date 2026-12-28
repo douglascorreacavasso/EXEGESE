@@ -1,0 +1,16 @@
+digraph G {
+graph [bgcolor="white",rankdir=TB,pad="0.14",nodesep="0.24",ranksep="0.36",dpi=190];
+node [shape=box,style="rounded,filled",fillcolor="#EAF2F6",color="#647F8D",fontname="DejaVu Sans",fontsize=13,margin="0.13,0.08"];
+edge [color="#647F8D",fontname="DejaVu Sans",fontsize=10,arrowsize=0.65];
+A [label="Receber diagnóstico de missão"];
+B [label="Validar schema e catálogo"];
+C [label="Inspecionar slots, seed e orçamento"];
+D [label="Problemas?",shape=diamond,fillcolor="#FFF1CE"];
+E [label="Informar índices, códigos e campos",fillcolor="#F7DFDF"];
+F [label="Operador revisa nova missão",fillcolor="#FFF1CE"];
+G [label="Ready: sem comandos",fillcolor="#DDF2E5"];
+H [label="Prévia D8 em consulta separada"];
+I [label="Gate de autorização ÍMPETO"];
+A -> B -> C -> D; D -> E [label="sim"]; E -> F;
+D -> G [label="não"]; G -> H -> I; {rank=same; E; G}
+}
