@@ -3,6 +3,7 @@ from .core import available, valid_needle
 from .objective import METRICS, integer_in, path_ok, valid_digest, selected_seed
 from .core import ClarificationRequired
 from .protocolo import validate
+from .goal_logic import goal_conflict
 
 def rules():
     specs={
@@ -37,4 +38,10 @@ def diagnose_objective(mission,*,list_first=False,seed_index=None,executor_catal
         # Nomes arbitrários de campos extras não são ecoados.
         if set(a)-set(fields):add(index,"unexpected_fields")
         if cap not in catalog:add(index,"capability_unavailable")
+    # Não inferir relação de slots inválidos; corrigir diagnóstico primeiro.
+    if not issues:
+        conflict=goal_conflict(criteria)
+        if conflict is not None:
+            for index in sorted(set(conflict)):
+                add(index,"contradictory_criteria")
     return {"ready":not issues,"issues":issues}

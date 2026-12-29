@@ -1,0 +1,11 @@
+flowchart TB
+  a["Objetivo tipado + catálogo"]
+  b{"Slots, seed, catálogo<br/>e orçamento válidos?"}
+  c{"Contradição necessária<br/>no mesmo caminho?"}
+  d["Diagnóstico /<br/>esclarecimento"]
+  e["Emitir prévia tipada<br/>sem executar"]
+  a --> b
+  b -->|não| d
+  b -->|sim| c
+  c -->|sim| d
+  c -->|não| e

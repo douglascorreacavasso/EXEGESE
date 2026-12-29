@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.1.0-d16.candidate.1 — 28/12/2026
+
+- Diagnosticar critérios incompatíveis e recusar prévias estáticas impossíveis sem modificar a missão nem adivinhar valores.
+- 20 novos casos na tríade; sem nova capacidade, schema, banco ou tela. Word D16 com desenho e fontes DOT/Mermaid.
+
 ## 0.1.0-d15.candidate.1 — 28/12/2026
 
 - A memória de aliases podia aceitar uma prova com hash autoconsistente, porém com caminho diverso ou métrica impossível. D15 exige que o conteúdo factual corresponda ao contrato e impede que uma string ou dicionário seja interpretado como sequência de IDs.

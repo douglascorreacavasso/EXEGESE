@@ -3,6 +3,7 @@ import re
 from .core import NAME,valid_needle,ClarificationRequired
 from .dag import preview_dag
 from .protocolo import validate
+from .goal_logic import goal_conflict
 
 METRICS={
  "files.sha256.verified":("calcular sha256 de ",{}),
@@ -50,6 +51,9 @@ def preview_objective(mission,*,list_first=False,seed_index=None,executor_catalo
     criteria=mission["criteria"]
     if not 1<=len(criteria)<=min(16,mission["budget"]["max_tasks"]):raise ValueError("limite de critérios")
     steps=[{"task_id":f"task-{i+1:03d}","instruction":instruction_for(c),"depends_on":[]} for i,c in enumerate(criteria)]
+    conflict=goal_conflict(criteria)
+    if conflict is not None:
+        raise ClarificationRequired(f"critérios incompatíveis: {conflict[0]} e {conflict[1]}")
     seed=selected_seed(mission,list_first,seed_index)
     if seed is not None:
         seed_id=f"task-{seed:03d}"
