@@ -1,0 +1,14 @@
+digraph G { graph [bgcolor="white",rankdir=TB,pad=0.12,nodesep=0.35,ranksep=0.27,dpi=165]; node [shape=box,style="rounded,filled",fillcolor="#EAF2FA",color="#315677",fontname="DejaVu Sans",fontsize=12,margin="0.14,0.09"]; edge [color="#315677",fontname="DejaVu Sans",fontsize=10,arrowsize=0.7];
+A [label="Operador local\nprovisiona sessão"];
+B [label="BIM / Gerente\nrevisão + confirmação"];
+C [label="ÍMPETO / D12\nevento + reservas"];
+D [label="EXEGESE\ncontrato"];
+E [label="Executor Universal\nrecibo"];
+F [label="BIM: consulta\nde estado"];
+A -> B [label=""];
+B -> C [label="sinal"];
+C -> D [label="tarefa"];
+D -> E [label=""];
+E -> C [label="prova"];
+C -> F [label="estado"];
+}

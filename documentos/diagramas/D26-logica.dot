@@ -1,0 +1,17 @@
+digraph G { graph [bgcolor="white",rankdir=TB,pad=0.12,nodesep=0.35,ranksep=0.27,dpi=165]; node [shape=box,style="rounded,filled",fillcolor="#EAF2FA",color="#315677",fontname="DejaVu Sans",fontsize=12,margin="0.14,0.09"]; edge [color="#315677",fontname="DejaVu Sans",fontsize=10,arrowsize=0.7];
+A [label="Missão tipada e\ncatálogo medido"];
+B [label="Diagnóstico pronto?",shape=diamond,fillcolor="#FFF0CD"];
+N [label="Esclarecer / recusar",fillcolor="#FBE7E7"];
+C [label="Prévia sem efeito"];
+D [label="Host aprova a proposta\ne provisiona sessão"];
+E [label="BIM confirma; ÍMPETO\nadmite evento"];
+F [label="Tradução da\ntarefa reservada"];
+G [label="Contrato tipado\nao Executor"];
+A -> B [label=""];
+B -> N [label="Não"];
+B -> C [label="Sim"];
+C -> D [label=""];
+D -> E [label=""];
+E -> F [label=""];
+F -> G [label=""];
+}

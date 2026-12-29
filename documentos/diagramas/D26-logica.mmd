@@ -1,0 +1,16 @@
+flowchart TD
+  A[Missão tipada e catálogo medido]
+  B{Diagnóstico pronto?}
+  N[Esclarecer / recusar]
+  C[Prévia sem efeito]
+  D[Host aprova a proposta e provisiona sessão]
+  E[BIM confirma; ÍMPETO admite evento]
+  F[Tradução da tarefa reservada]
+  G[Contrato tipado ao Executor]
+  A --> B
+  B -- Não --> N
+  B -- Sim --> C
+  C --> D
+  D --> E
+  E --> F
+  F --> G
