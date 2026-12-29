@@ -1,0 +1,20 @@
+flowchart TD
+    a["Carteira e catálogo autorizados"]
+    b["Prévia sem efeito"]
+    c["ÍMPETO reservou tarefa?"]
+    d["Não: aguardar; sem tradução"]
+    e["Sim: validar intenção e slots"]
+    f["Comando tipado + idempotência"]
+    g["Persistir interpretação"]
+    h["Pausa / revogação / cancelamento?"]
+    i["Sim: manter histórico; parar admissão"]
+    j["Não: próximo passo aprovado"]
+    a --> b
+    b --> c
+    c -->|Não| d
+    c -->|Sim| e
+    e --> f
+    f --> g
+    g --> h
+    h -->|Sim| i
+    h -->|Não| j
