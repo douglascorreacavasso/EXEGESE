@@ -1,0 +1,23 @@
+digraph D24 {
+graph [rankdir=TB,bgcolor="white",pad=.12,nodesep=.28,ranksep=.33];
+node [shape=box,style="rounded,filled",fillcolor="#e9f2fb",color="#526b83",fontname="DejaVu Sans",fontsize=12,margin=".12,.08"];
+edge [color="#526b83",fontname="DejaVu Sans",fontsize=10,arrowsize=.7];
+a [label="Missão + catálogo local" ];
+b [label="Entrada da tarefa\nID + instrução" ];
+c [label="interpret / available\nvalidação de contrato" ];
+d [label="Prévia válida?" , shape=diamond,style=filled,fillcolor="#fff1c9"];
+e [label="Mostrar contrato\npermitir copiar" ];
+f [label="Recusar + limpar\ncontrato anterior" , fillcolor="#fde5e2"];
+g [label="Journal de interpretação\nmode=ro" ];
+h [label="Verificar digest, escopo e ID" , shape=diamond,style=filled,fillcolor="#fff1c9"];
+i [label="Exibir histórico\nsem ensinar / despachar" ];
+a -> b [label=""];
+b -> c [label=""];
+c -> d [label=""];
+d -> e [label="Sim"];
+d -> f [label="Não"];
+a -> g [label="Histórico"];
+g -> h [label=""];
+h -> i [label="Válido"];
+h -> f [label="Divergente"];
+}

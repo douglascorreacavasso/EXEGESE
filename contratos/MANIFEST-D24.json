@@ -1,0 +1,12 @@
+{
+  "runtime_candidate": "0.1.0-d24.candidate.1",
+  "schema_version": "1.0.0",
+  "sha256": {
+    "command.schema.json": "7667559e6b7b1d2fc546a08bcee21fde13b697d25755db5a41072239b4d89b52",
+    "mission.schema.json": "cec8f4fa63eb8967e912b43329bc8d9c6b7015c969860f3c130b5b392abbf4b4",
+    "result.schema.json": "12e4cf7356dcdc3f0a00e3b42a28dacd85055c75c2fd2b397919cd55c18262ed",
+    "wire.schema.json": "3843514972fa6c29d0410d3aedd603592f3e5eb644a4c975a1dd5c57ed106e97"
+  },
+  "shared_proof_sha256": "678f1b0887bc8ffef3bafbb1cc830007fb5f75e5fdcfb4f2a5da8c88963589f3",
+  "shared_goal_logic_sha256": "bf0eb35ed906ecc455167c8b302bbaa35462e4a3154d61d258c1c076d7e739e6"
+}

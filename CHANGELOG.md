@@ -136,3 +136,11 @@
 - Documentação inicial: arquitetura, fluxogramas, requisitos, dados, roadmap e critérios PTSA.
 - Contratos JSON Schema 1.0.0 candidatos compartilhados, exemplos sintéticos e auditoria de formato.
 - Nenhum motor operacional, integração, rede neural treinada ou instalador foi homologado nesta revisão.
+
+
+## 0.1.0-d24.candidate.1 — 29/12/2026
+
+- A mesa usa a missão e o catálogo fornecidos por configuração local. A prévia aplica a gramática e o diagnóstico existentes sem registrar tradução. O histórico é uma leitura separada, restrita ao digest e ao escopo da missão.
+- 105/105 testes locais (4 novos); 435/435 na tríade, 12 novos e três verificações D0. POSIX: modelos reais com 3 critérios, 3 traduções, 3 recibos, 3 reservas, pausa após primeiro recibo, retomada no host, sem reexecução. Windows: nove abas e controles reais exercitados, sem erro de callback; mesmos resultados. Prévia não persistida, lookup não executou, revisão obsoleta recusada, arquivos intactos. Não houve captura de tela nem validação visual no PC do usuário.
+- A gramática de prévia não aplica aliases aprendidos; aprendizado, resolução explícita de referências, ajustes semânticos e emissão persistida permanecem no fluxo D23. Catálogo declarado não comprova disponibilidade online.
+- Sem nova capacidade, migração, instalação ou merge.
