@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.1.0-d20.candidate.1 — 29/12/2026
+
+- Traduzir informação válida para um contrato tipado; informar erro permanente de argumentos em vez de simular falha de transporte. A distinção impede que a carteira espere desnecessariamente por um pedido que precisa ser corrigido.
+- 99/99 testes (96 anteriores + 3 novos); 2/3 casos novos não passavam na D19. 397/397 testes locais (384 anteriores + 13 novos); dez dos treze casos falhavam na D19. Três verificações D0 de formato também aprovadas. Word D20 com desenho e matriz; sem expansão de escopo.
+
 ## 0.1.0-d19.candidate.1 — 29/12/2026
 
 - Unificar validação de evidência para ensino, referências e fingerprint; rejeitar cronologia contraditória sem ampliar interpretação ou aprendizado.

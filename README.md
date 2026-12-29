@@ -1,14 +1,18 @@
 # EXEGESE — Interpretador Universal de Comandos
 
-**Versão candidata:** 0.1.0-d19.candidate.1 · 29/12/2026  
+**Versão candidata:** 0.1.0-d20.candidate.1 · 29/12/2026  
 **Direção:** Douglas Corrêa Cavasso  
-**Estado:** candidato D19 funcional em laboratório Linux, com aprendizado especializado e processos separados; não homologado.
+**Estado:** candidato D20 funcional em laboratório Linux, com aprendizado especializado e processos separados; não homologado.
 
 EXEGESE transforma intenções humanas, solicitações do BIM e tarefas do ÍMPETO em contratos de ação tipados, explícitos, verificáveis e independentes de sistema operacional. Ele compreende e prepara; não executa nem escolhe os objetivos globais.
 
 - [Arquitetura e requisitos](documentos/ARQUITETURA.md)
 - [Plano e testes](documentos/PLANO-DE-DESENVOLVIMENTO.md)
 - [Integração entre os três programas](documentos/INTEGRACAO-TRIADE.md)
+- [Validação integrada D20 em Word](documentos/ARQUITETURA-D20.docx)
+- [Arquitetura lógica e matriz D20](documentos/ARQUITETURA-LOGICA-D20.md)
+- [Perfil D20](contratos/PERFIL-D20.md)
+- [Verificação D20](documentos/VERIFICACAO-D20.md)
 - [Coerência de prova D19 em Word](documentos/ARQUITETURA-D19.docx)
 - [Arquitetura lógica D19](documentos/ARQUITETURA-LOGICA-D19.md)
 - [Perfil D19](contratos/PERFIL-D19.md)

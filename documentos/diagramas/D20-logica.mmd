@@ -1,0 +1,6 @@
+flowchart TD
+    A["Envelope válido e correlacionado"] --> B["Traduzir e validar comando"] --> D{"Classificar resultado"}
+    D --> E["invalid: argumento inválido; sem dados"]
+    D --> F["clarify / denied: ambiguidade ou recusa"]
+    D --> G["unavailable: falha de recurso/serviço"]
+    D --> H["ok: contrato tipado; persistência na tradução"]

@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from jsonschema.exceptions import ValidationError
 from .core import Interpreter,ClarificationRequired,available
 from .learning import LearningInterpreter
 from .sequence import preview
@@ -50,7 +51,7 @@ def handle(req,config):
         # Recusa explícita da política (sem errno) não é falha do SO.
         # Acesso a recurso local indisponível não prova ausência de efeito.
         return response(req,"unavailable" if exc.errno is not None else "denied",{})
-    except (ValueError,TypeError,KeyError): return response(req,"invalid",{})
+    except (ValueError,TypeError,KeyError,ValidationError): return response(req,"invalid",{})
     except Exception: return response(req,"unavailable",{})
 
 def main():
