@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.1.0-d21.candidate.1 — 29/12/2026
+
+- A interpretação é independente da plataforma. O Executor informa a capacidade disponível e EXEGESE conserva a mesma gramática, esquema e verificação. A D21 testou o recorte Windows sem introduzir linguagem ou comandos adicionais.
+- 101/101 testes (99 anteriores + 2 novos). 412 testes locais: 397 regressões da D20 e 15 novos casos. Três verificações D0 de formato. Os testes do novo perfil usam doubles da API ou a recusa real em Linux; não comprovam a execução Win32.
+- Word e fluxograma D21; perfil Windows não homologado.
+
 ## 0.1.0-d20.candidate.1 — 29/12/2026
 
 - Traduzir informação válida para um contrato tipado; informar erro permanente de argumentos em vez de simular falha de transporte. A distinção impede que a carteira espere desnecessariamente por um pedido que precisa ser corrigido.

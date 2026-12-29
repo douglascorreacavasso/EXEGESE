@@ -1,0 +1,18 @@
+digraph D21 {
+ graph [rankdir=TB,bgcolor="white",pad=.10,nodesep=.25,ranksep=.23];
+ node [shape=box,style="rounded,filled",fillcolor="#eef4fa",color="#275477",fontname="DejaVu Sans",fontsize=13,margin=".12,.07"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#52677b",arrowsize=.65];
+ a [label="Objetivo + catálogo recebido"];
+ b [label="Interseção autorizada"];
+ c [label="Critério suportado?",shape=diamond,fillcolor="#fff2cd"];
+ d [label="Não: diagnóstico / recusa",fillcolor="#fce8e6"];
+ e [label="Sim: contrato tipado 1.0.0"];
+ f [label="Prévia sem despacho"];
+ g [label="ÍMPETO aprova e registra",fillcolor="#e0f2e7"];
+ a -> b;
+ b -> c;
+ c -> d [label="Não"];
+ c -> e [label="Sim"];
+ e -> f;
+ f -> g;
+}
