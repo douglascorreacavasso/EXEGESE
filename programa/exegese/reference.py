@@ -4,6 +4,7 @@ Hash prova correlação, não autenticação de quem forneceu o recibo.
 import re
 from .core import NAME,available
 from .protocolo import validate,digest
+from .proof import receipt_correlated, verified_observation
 
 def resolve_reference(mission,command,receipt,evidence,query,*,executor_catalog=None):
     validate("mission",mission);validate("command",command);validate("result",receipt)
@@ -27,18 +28,16 @@ def resolve_reference(mission,command,receipt,evidence,query,*,executor_catalog=
     if (criterion["predicate_id"]!="files.list.contains_any" or set(a)!={"min_count"} or
         type(a["min_count"]) is not int or not 1<=a["min_count"]<=50):
         raise PermissionError("critério de listagem inválido")
-    if (receipt["fixture"] or receipt["status"]!="succeeded" or receipt["effect_status"]!="verified" or
-        receipt["command_sha256"]!=digest(command) or
-        any(receipt[k]!=command[k] for k in ("scope","mission_id","task_id","command_id"))):
+    if (not receipt_correlated(command,receipt) or receipt["status"]!="succeeded"
+        or receipt["effect_status"]!="verified"):
         raise PermissionError("recibo não correlacionado")
     if type(evidence) is not dict or set(evidence)!={"entries"}:raise ValueError("evidência inválida")
     entries=evidence["entries"]
     if (type(entries) is not list or not a["min_count"]<=len(entries)<=50 or
         not all(type(x) is str for x in entries) or entries!=sorted(set(entries))):
         raise ValueError("listagem inválida")
-    h=digest(evidence);v=receipt["verification"]
-    if (v["status"]!="passed" or v["verifier"]!=command["verifier"] or v.get("evidence_sha256")!=h or
-        v["checks"]!=[{"predicate_id":command["verifier"],"passed":True,"evidence_ref":"sha256:"+h}]):
+    h=digest(evidence)
+    if not verified_observation(command,receipt,evidence):
         raise PermissionError("evidência não comprovada")
     # Nomes simples ASCII apenas. Literal, sem glob/regex fornecida pelo usuário.
     value=query["value"].casefold()

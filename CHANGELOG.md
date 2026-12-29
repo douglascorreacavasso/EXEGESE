@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.1.0-d19.candidate.1 — 29/12/2026
+
+- Unificar validação de evidência para ensino, referências e fingerprint; rejeitar cronologia contraditória sem ampliar interpretação ou aprendizado.
+- 15 novos casos na tríade; validador compartilhado atualizado, sem nova capacidade, schema, banco ou tela. Word D19 com desenho e fontes DOT/Mermaid.
+
 ## 0.1.0-d18.candidate.1 — 28/12/2026
 
 - Verificar o vencedor persistido após INSERT OR IGNORE, na mesma transação, para impedir falsa confirmação de aprendizado por conflito.

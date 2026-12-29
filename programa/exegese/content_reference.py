@@ -2,6 +2,7 @@
 import re
 from .core import NAME,available
 from .protocolo import validate,digest
+from .proof import verified_observation
 
 HEX=re.compile(r"[a-f0-9]{64}\Z")
 def fingerprint(mission,proof,*,executor_catalog=None):
@@ -28,11 +29,8 @@ def fingerprint(mission,proof,*,executor_catalog=None):
         or type(e["bytes"]) is not int or not 0<=e["bytes"]<=1048576 or not isinstance(e["sha256"],str) or not HEX.fullmatch(e["sha256"])
         or (t["predicate_id"]=="files.sha256.equals" and e["sha256"]!=a["sha256"])):
         raise PermissionError("evidência ou critério divergente")
-    h=digest(e);v=r["verification"]
-    if (r["fixture"] or r["status"]!="succeeded" or r["effect_status"]!="verified" or r["command_sha256"]!=digest(c)
-        or any(r[k]!=c[k] for k in ("scope","mission_id","task_id","command_id"))
-        or v["status"]!="passed" or v["verifier"]!=c["verifier"] or v.get("evidence_sha256")!=h
-        or v["checks"]!=[{"predicate_id":c["verifier"],"passed":True,"evidence_ref":"sha256:"+h}]):
+    h=digest(e)
+    if not verified_observation(c,r,e):
         raise PermissionError("recibo inválido")
     return {"path":e["path"],"bytes":e["bytes"],"sha256":e["sha256"],"evidence_sha256":h}
 
