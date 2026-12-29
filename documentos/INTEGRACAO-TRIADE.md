@@ -156,3 +156,11 @@ EXEGESE compara duas evidências de listagem verificadas no mesmo escopo. Um nom
 ÍMPETO só fornece journals concluídos de missões distintas. EXEGESE verifica as duas provas, restringe a seleção aos candidatos anteriores e compara a grafia exata no novo snapshot. A saída informa o status sem conceder autoridade.
 
 Gerente/BIM autoriza missão e regra; ÍMPETO mantém sessão, EXEGESE interpreta ou resolve referência, Executor executa capacidades concedidas. A escrita/reconciliação D12 é laboratório isolado e não constitui rota RPC; CAIN não eleva autorização. [Perfil comum](../contratos/PERFIL-D12.md).
+
+## D13 — fronteiras
+
+EXEGESE compara fingerprints SHA-256 de arquivos lidos em missões distintas do mesmo escopo. Identifica conteúdo igual sob nomes diferentes e conteúdo alterado sob o mesmo nome, sem inferir identidade física.
+
+ÍMPETO extrai provas estáticas SHA de dois journals concluídos. EXEGESE verifica escopo, critério, comando, recibo e hash da evidência. Compara bytes e SHA, informa nome igual ou distinto e retorna autoridade falsa.
+
+Gerente/BIM autoriza; ÍMPETO supervisiona; EXEGESE compara provas; Executor usa leitura existente e laboratório isolado. O novo rollback em grupo não integra RPC. O CAIN continua consultivo, sem ampliar autorização. [Perfil D13](../contratos/PERFIL-D13.md).

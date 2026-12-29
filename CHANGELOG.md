@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.1.0-d13.candidate.1 — 28/12/2026
+
+- EXEGESE compara fingerprints SHA-256 de arquivos lidos em missões distintas do mesmo escopo. Identifica conteúdo igual sob nomes diferentes e conteúdo alterado sob o mesmo nome, sem inferir identidade física.
+- 20 novos testes + 269 regressões: 289/289.
+- Word D13, desenhos DOT e Mermaid, perfil e evidências; D12 preservado.
+
 ## 0.1.0-d12.candidate.1 — 28/12/2026
 
 - EXEGESE compara duas evidências de listagem verificadas no mesmo escopo. Um nome ambíguo requer escolha explícita, e a nova observação pode confirmar, apontar mudança de grafia, ambiguidade ou ausência.

@@ -1,15 +1,18 @@
 # EXEGESE — Interpretador Universal de Comandos
 
-**Versão candidata:** 0.1.0-d12.candidate.1 · 28/12/2026  
+**Versão candidata:** 0.1.0-d13.candidate.1 · 28/12/2026  
 **Direção:** Douglas Corrêa Cavasso  
-**Estado:** candidato D12 funcional em laboratório Linux, com aprendizado especializado e processos separados; não homologado.
+**Estado:** candidato D13 funcional em laboratório Linux, com aprendizado especializado e processos separados; não homologado.
 
 EXEGESE transforma intenções humanas, solicitações do BIM e tarefas do ÍMPETO em contratos de ação tipados, explícitos, verificáveis e independentes de sistema operacional. Ele compreende e prepara; não executa nem escolhe os objetivos globais.
 
 - [Arquitetura e requisitos](documentos/ARQUITETURA.md)
 - [Plano e testes](documentos/PLANO-DE-DESENVOLVIMENTO.md)
 - [Integração entre os três programas](documentos/INTEGRACAO-TRIADE.md)
-- [Arquitetura e diagramas em Word D12](documentos/ARQUITETURA-D12.docx)
+- [Arquitetura e diagramas em Word D13](documentos/ARQUITETURA-D13.docx)
+- [Perfil D13](contratos/PERFIL-D13.md)
+- [Evidências D13](documentos/VERIFICACAO-D13.md)
+- [Arquitetura D12 (histórico)](documentos/ARQUITETURA-D12.docx)
 - [Perfil D12](contratos/PERFIL-D12.md)
 - [Evidências D12](documentos/VERIFICACAO-D12.md)
 - [Arquitetura D11 (histórico)](documentos/ARQUITETURA-D11.docx)
@@ -112,3 +115,13 @@ EXEGESE compara duas evidências de listagem verificadas no mesmo escopo. Um nom
 70 testes locais, seis novos. Verificados escolha explícita, caso único, ausência, grafia alterada, colisão e prova inválida. Ensaio integrado com workers reais: dois nomes anteriores, um removido, outro confirmado; exatamente um recibo por missão. 269 testes unitários e de integração aprovados (70 EXEGESE, 79 Executor, 120 ÍMPETO); 23 novos e 246 regressões. Três verificações D0 adicionais de formato. Laboratório Linux/POSIX, sem CI remota.
 
 **Limites:** Nome confirmado não comprova identidade ou existência após o snapshot. Ordem temporal não autenticada. Não autoriza operação subsequente nem resolve ambiguidades sozinho.
+
+## D13 — Referência de conteúdo por fingerprint verificado
+
+EXEGESE compara fingerprints SHA-256 de arquivos lidos em missões distintas do mesmo escopo. Identifica conteúdo igual sob nomes diferentes e conteúdo alterado sob o mesmo nome, sem inferir identidade física.
+
+76 testes locais, seis novos. Prova sintética de igualdade, diferença, critério e escopo; integração com arquivos reais confirmou conteúdo igual em dois nomes e diferença no mesmo nome após edição, com um recibo por missão.
+
+289 testes unitários e integrados aprovados (76 EXEGESE, 87 Executor, 126 ÍMPETO); 20 novos e 269 regressões. Três verificações D0 adicionais de formato. Laboratório Linux/POSIX, sem CI remota.
+
+**Limites:** Fingerprint não prova mesmo inode, renomeação, autoria, ordem temporal ou existência atual. Hash não autentica fonte externa. Nenhuma nova permissão de operação.

@@ -111,3 +111,15 @@ Revalidar existência e escopo em nova missão autorizada; criar fluxo de esclar
 Associar nova observação à identidade do arquivo sob missão autorizada, ampliar esclarecimento contextual e validar integração real com BIM.
 
 **Não homologado:** Nome confirmado não comprova identidade ou existência após o snapshot. Ordem temporal não autenticada. Não autoriza operação subsequente nem resolve ambiguidades sozinho.
+
+## D13 concluída no candidato
+
+76 testes locais, seis novos. Prova sintética de igualdade, diferença, critério e escopo; integração com arquivos reais confirmou conteúdo igual em dois nomes e diferença no mesmo nome após edição, com um recibo por missão.
+
+289 testes unitários e integrados aprovados (76 EXEGESE, 87 Executor, 126 ÍMPETO); 20 novos e 269 regressões. Três verificações D0 adicionais de formato. Laboratório Linux/POSIX, sem CI remota.
+
+### D14 proposta
+
+Observação autorizada de identidade de objeto físico, avaliando limitações de plataformas, e integração contextual real com BIM.
+
+**Limites:** Fingerprint não prova mesmo inode, renomeação, autoria, ordem temporal ou existência atual. Hash não autentica fonte externa. Nenhuma nova permissão de operação.

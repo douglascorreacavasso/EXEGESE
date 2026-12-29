@@ -408,3 +408,28 @@ flowchart TD
  E --> H[Sem autoridade]
  G --> H
 ```
+
+## D13 — Referência de conteúdo por fingerprint verificado
+
+EXEGESE compara fingerprints SHA-256 de arquivos lidos em missões distintas do mesmo escopo. Identifica conteúdo igual sob nomes diferentes e conteúdo alterado sob o mesmo nome, sem inferir identidade física.
+
+ÍMPETO extrai provas estáticas SHA de dois journals concluídos. EXEGESE verifica escopo, critério, comando, recibo e hash da evidência. Compara bytes e SHA, informa nome igual ou distinto e retorna autoridade falsa.
+
+Cada fingerprint contém nome, tamanho, SHA-256 e hash da evidência. O gateway recomputa a resposta a partir do journal local. As missões precisam ser autorizadas e concluídas. Não há leitura nova, alteração ou ampliação do catálogo.
+
+**Limites:** Fingerprint não prova mesmo inode, renomeação, autoria, ordem temporal ou existência atual. Hash não autentica fonte externa. Nenhuma nova permissão de operação.
+
+[Word D13 com diagramas](ARQUITETURA-D13.docx) · [Componentes DOT](diagramas/D13-componentes.dot) · [Fluxograma DOT](diagramas/D13-fluxo.dot) · [Perfil](../contratos/PERFIL-D13.md)
+
+```mermaid
+flowchart TD
+ A[Duas missões concluídas] --> B{Escopo e IDs válidos?}
+ B -->|não| C[Recusar]
+ B -->|sim| D{Provas SHA válidas?}
+ D -->|não| C
+ D -->|sim| E{SHA e bytes iguais?}
+ E -->|sim| F[same_content]
+ E -->|não| G[different_content]
+ F --> H[Sem identidade física ou autoridade]
+ G --> H
+```

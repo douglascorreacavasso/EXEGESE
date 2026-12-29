@@ -1,0 +1,6 @@
+digraph D13 { graph [bgcolor="white",rankdir=TB,pad=0.14,nodesep=0.27,ranksep=0.32,dpi=170]; node [shape=box,style="rounded,filled",fillcolor="#EAF2F6",color="#647F8D",fontname="DejaVu Sans",fontsize=13]; edge [color="#647F8D",fontname="DejaVu Sans",fontsize=10]; a[label="Journal missão A",shape=cylinder]; b[label="Journal missão B",shape=cylinder]; c[label="ÍMPETO
+provas SHA autorizadas"]; d[label="EXEGESE
+validar dois fingerprints"]; e[label="Comparar tamanho + SHA
+e nome"]; f[label="same_content / different_content
+physical_identity_proven = false
+authority = false",fillcolor="#DDF2E5"]; a->c; b->c; c->d; d->e; e->f; {rank=same;a;b};}
