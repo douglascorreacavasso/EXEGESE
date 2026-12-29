@@ -1,0 +1,18 @@
+flowchart TB
+  a["Frase original + contexto"]
+  b["Gramática reconhece?"]
+  c["Parâmetros + referência válidos?"]
+  d["Capacidade e efeito permitidos?"]
+  e["Compilar + schema + hash"]
+  f["Comando imutável"]
+  g["Diagnóstico / esclarecimento"]
+  h["Recusar, não emitir"]
+  a --> b
+  b -->|sim| c
+  b -->|não| g
+  c -->|sim| d
+  c -->|não| g
+  d -->|sim| e
+  d -->|não| h
+  e -->|válido| f
+  e -->|inválido| h

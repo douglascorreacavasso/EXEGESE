@@ -123,3 +123,7 @@ Associar nova observação à identidade do arquivo sob missão autorizada, ampl
 Observação autorizada de identidade de objeto físico, avaliando limitações de plataformas, e integração contextual real com BIM.
 
 **Limites:** Fingerprint não prova mesmo inode, renomeação, autoria, ordem temporal ou existência atual. Hash não autentica fonte externa. Nenhuma nova permissão de operação.
+
+## D14-design.1 — prioridade de revisão documental
+
+Consultar [arquitetura lógica consolidada](ARQUITETURA-LOGICA-D14.md), [telas](TELAS-D14.md) e [Word com desenhos](ARQUITETURA-D14.docx). O plano de desenvolvimento neste ciclo é validar decisões, estados, limites e prova antes de ampliar funcionalidades. D13 continua o runtime candidato; nenhuma interface implementada nesta revisão.

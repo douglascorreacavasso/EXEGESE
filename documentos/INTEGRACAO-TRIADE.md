@@ -164,3 +164,7 @@ EXEGESE compara fingerprints SHA-256 de arquivos lidos em missões distintas do 
 ÍMPETO extrai provas estáticas SHA de dois journals concluídos. EXEGESE verifica escopo, critério, comando, recibo e hash da evidência. Compara bytes e SHA, informa nome igual ou distinto e retorna autoridade falsa.
 
 Gerente/BIM autoriza; ÍMPETO supervisiona; EXEGESE compara provas; Executor usa leitura existente e laboratório isolado. O novo rollback em grupo não integra RPC. O CAIN continua consultivo, sem ampliar autorização. [Perfil D13](../contratos/PERFIL-D13.md).
+
+## D14-design.1 — prioridade de revisão documental
+
+Consultar [arquitetura lógica consolidada](ARQUITETURA-LOGICA-D14.md), [telas](TELAS-D14.md) e [Word com desenhos](ARQUITETURA-D14.docx). O plano de desenvolvimento neste ciclo é validar decisões, estados, limites e prova antes de ampliar funcionalidades. D13 continua o runtime candidato; nenhuma interface implementada nesta revisão.

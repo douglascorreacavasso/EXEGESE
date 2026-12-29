@@ -1,0 +1,271 @@
+{
+  "name": "EXEGESE",
+  "role": "Interpretação semântica e contratos",
+  "accent": "#b4a0f6",
+  "screens": [
+    {
+      "name": "Mesa de interpretação",
+      "purpose": "Traduzir uma solicitação em slots e visualizar contrato antes de autorizar o despacho.",
+      "metrics": [
+        [
+          "Idioma",
+          "PT-BR"
+        ],
+        [
+          "Análise",
+          "Reconhecida"
+        ],
+        [
+          "Efeito",
+          "Somente leitura"
+        ]
+      ],
+      "left": [
+        "Entrada e significado",
+        [
+          [
+            "Solicitação",
+            "Contar linhas de b.txt",
+            "Texto original preservado"
+          ],
+          [
+            "Intenção",
+            "Medir linhas",
+            "Capacidade: files.line_count"
+          ],
+          [
+            "Entidade",
+            "b.txt",
+            "Referência selecionada"
+          ]
+        ]
+      ],
+      "right": [
+        "Contrato proposto",
+        [
+          [
+            "Versão",
+            "1.0.0"
+          ],
+          [
+            "Input",
+            "path = b.txt"
+          ],
+          [
+            "Verificador",
+            "files.line_count.receipt"
+          ],
+          [
+            "Estado",
+            "Preview; não executado"
+          ]
+        ]
+      ],
+      "actions": [
+        "Validar",
+        "Copiar contrato"
+      ],
+      "source": "interpret / Interpreter.translate, available e schema",
+      "coverage": "Interpretação, catálogo contextual, intenção semântica e preview",
+      "states": "Em branco: validar indisponível; diagnóstico mostra dado ausente; tradução pronta não significa execução."
+    },
+    {
+      "name": "Comandos e referências",
+      "purpose": "Inspecionar DAG de comandos, resolver ambiguidades e conferir o catálogo.",
+      "metrics": [
+        [
+          "Tarefas",
+          "2"
+        ],
+        [
+          "Referência",
+          "Ambígua"
+        ],
+        [
+          "Emissão",
+          "Bloqueada"
+        ]
+      ],
+      "left": [
+        "DAG e candidatos",
+        [
+          [
+            "T1 · Listar",
+            "Verificado",
+            "a.txt, b.txt, c.txt"
+          ],
+          [
+            "T2 · Medir",
+            "Ambígua",
+            "'aquele arquivo'"
+          ],
+          [
+            "Ações disponíveis",
+            "7",
+            "Catálogo POSIX read-only"
+          ]
+        ]
+      ],
+      "right": [
+        "Resolver referência",
+        [
+          [
+            "Candidato A",
+            "a.txt"
+          ],
+          [
+            "Candidato B",
+            "b.txt"
+          ],
+          [
+            "Candidato C",
+            "c.txt"
+          ],
+          [
+            "Origem",
+            "Recibo da listagem"
+          ]
+        ]
+      ],
+      "actions": [
+        "Selecionar",
+        "Revalidar"
+      ],
+      "source": "objective, clarification, dag, reference, content_reference",
+      "coverage": "Construtor de comandos, catálogo, ambiguidades, grafo semântico",
+      "states": "Nenhuma escolha automática; referência expirou/alterou: revalidar; catálogo incompatível: bloquear."
+    },
+    {
+      "name": "Histórico e aprendizado",
+      "purpose": "Consultar traduções, aliases ensinados, evidências e conflitos.",
+      "metrics": [
+        [
+          "Traduções",
+          "3"
+        ],
+        [
+          "Alias",
+          "1 aprovado"
+        ],
+        [
+          "Escopo",
+          "lab-demo"
+        ]
+      ],
+      "left": [
+        "Histórico de interpretação",
+        [
+          [
+            "T1 · Listar",
+            "Canônico",
+            "Literal reconhecido"
+          ],
+          [
+            "T2 · Contar linhas",
+            "Canônico",
+            "b.txt"
+          ],
+          [
+            "Alias · medir linhas",
+            "Confirmado",
+            "Exemplo ilustrativo"
+          ]
+        ]
+      ],
+      "right": [
+        "Detalhe e aprendizado",
+        [
+          [
+            "Comando",
+            "Hash e versão"
+          ],
+          [
+            "Origem",
+            "Texto e padrão"
+          ],
+          [
+            "Aprendizado",
+            "Confirmação + prova"
+          ],
+          [
+            "Conflito",
+            "Não mesclar escopos"
+          ]
+        ]
+      ],
+      "actions": [
+        "Ver contrato",
+        "Revisar alias"
+      ],
+      "source": "interpretations, LearningInterpreter, proof receipt",
+      "coverage": "Histórico, aprendizado, laboratório de linguagem e rastreabilidade",
+      "states": "Sem alias: lista vazia; alias conflitante: recusa; confirmação não altera autorização."
+    },
+    {
+      "name": "Configuração semântica",
+      "purpose": "Painel lateral da mesa; seleção de método e catálogo sem conceder capacidades.",
+      "metrics": [
+        [
+          "Método",
+          "Determinístico"
+        ],
+        [
+          "Catálogo",
+          "D13"
+        ],
+        [
+          "Modelo",
+          "Não ativo"
+        ]
+      ],
+      "left": [
+        "Contexto mantido",
+        [
+          [
+            "Gramática",
+            "PT-BR",
+            "Sete operações conhecidas"
+          ],
+          [
+            "Modelo local",
+            "Proposta",
+            "Não implementado"
+          ],
+          [
+            "Política",
+            "Escopo atual",
+            "Imutável pelo interpretador"
+          ]
+        ]
+      ],
+      "right": [
+        "Configuração e teste",
+        [
+          [
+            "Gramática",
+            "Regras D13"
+          ],
+          [
+            "Catálogo",
+            "Atualizar visão"
+          ],
+          [
+            "Aprendizado",
+            "Confirmar exemplo"
+          ],
+          [
+            "Teste",
+            "Preview sem execução"
+          ]
+        ]
+      ],
+      "actions": [
+        "Cancelar",
+        "Validar configuração"
+      ],
+      "source": "available, objective, LearningInterpreter; método futuro só visual",
+      "coverage": "Configurações e laboratório de linguagens",
+      "states": "Não expor credenciais; versão divergente bloqueia; método não suportado desativado."
+    }
+  ]
+}

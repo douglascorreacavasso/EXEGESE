@@ -1,5 +1,10 @@
 # Histórico
 
+## D14-design.1 — 28/12/2026 (somente documentação)
+
+- Arquitetura lógica consolidada: fluxo, estados, decisões, memória e integração; quatro diagramas e quatro maquetes estáticas em Word.
+- Revisão da arquitetura-alvo separada do runtime D13; nenhuma alteração no programa, contratos de execução, testes ou VERSION. Regressão D13 repetido: 289/289.
+
 ## 0.1.0-d13.candidate.1 — 28/12/2026
 
 - EXEGESE compara fingerprints SHA-256 de arquivos lidos em missões distintas do mesmo escopo. Identifica conteúdo igual sob nomes diferentes e conteúdo alterado sob o mesmo nome, sem inferir identidade física.

@@ -1,0 +1,18 @@
+flowchart TB
+  a["Entrada"]
+  b["Intenção reconhecida"]
+  c["Campos completos"]
+  d["Referência única"]
+  e["Política + schema válidos"]
+  f["Comando pronto"]
+  g["Esclarecer / indisponível"]
+  h["Recusado"]
+  a --> b
+  b -->|sim| c
+  b -->|não| g
+  c -->|sim| d
+  c -->|não| g
+  d -->|sim| e
+  d -->|não| g
+  e -->|sim| f
+  e -->|não| h
