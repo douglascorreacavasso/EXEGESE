@@ -1,0 +1,14 @@
+digraph G { graph [bgcolor="white",rankdir=TB,pad=0.16,nodesep=0.28,ranksep=0.25,dpi=170]; node [shape=box,style="rounded,filled",fillcolor="#EAF2FA",color="#315677",fontname="DejaVu Sans",fontsize=12,margin="0.14,0.09"]; edge [color="#315677",fontname="DejaVu Sans",fontsize=10,arrowsize=0.7];
+A [label="BIM / Gerente\nmontar_pedido"];
+B [label="Host confiável\nmissão + confirmação"];
+C [label="ÍMPETO\nevento + progresso"];
+D [label="EXEGESE\ncontrato tipado"];
+E [label="Executor Universal\nrecibo e prova"];
+F [label="Relatório ao host\nconclusão / bloqueio"];
+A -> B [label="ficha"];
+B -> C [label="sinal"];
+C -> D [label="tarefa"];
+D -> E [label="comando"];
+E -> C [label="recibo"];
+C -> F [label="observe"];
+}

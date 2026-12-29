@@ -144,3 +144,10 @@
 - 105/105 testes locais (4 novos); 435/435 na tríade, 12 novos e três verificações D0. POSIX: modelos reais com 3 critérios, 3 traduções, 3 recibos, 3 reservas, pausa após primeiro recibo, retomada no host, sem reexecução. Windows: nove abas e controles reais exercitados, sem erro de callback; mesmos resultados. Prévia não persistida, lookup não executou, revisão obsoleta recusada, arquivos intactos. Não houve captura de tela nem validação visual no PC do usuário.
 - A gramática de prévia não aplica aliases aprendidos; aprendizado, resolução explícita de referências, ajustes semânticos e emissão persistida permanecem no fluxo D23. Catálogo declarado não comprova disponibilidade online.
 - Sem nova capacidade, migração, instalação ou merge.
+## D25 — entrega confirmada do Gerente
+
+0.1.0-d25.candidate.1, 29/12/2026. A ficha do BIM não se torna um comando do Executor. Depois de o ÍMPETO admitir o evento associado à missão tipada, o EXEGESE conserva seu diagnóstico, prévia sem efeito e tradução determinística do critério à capacidade medida. O intérprete não recebe autorização do texto do Gerente e não passa campos livres como comandos.
+
+POSIX: três critérios, três traduções, três recibos, três reservas; pausa após o primeiro recibo, retomada na mesma ativação, arquivos intactos. Sete testes D25 aprovados. Regressão: 442/442 testes (ÍMPETO 205, EXEGESE 105, Executor 132). Windows D25: aprovado (CI 52609693908, job 162796436798; mesmos três recibos e retomada). Código novo somente no ÍMPETO; EXEGESE e Executor permanecem com os motores D24 testados. Ensaio isolado com a função real montar_pedido e serialização Markdown do BIM fixadas por commit/blob. Modelo, normalização e descoberta de projeto isolados; nenhuma fila real, voz, Ollama, instalação ou homologação. O host confiável tem de associar explicitamente uma missão pré-aprovada ao pedido e confirmar a revisão completa. O identificador da fonte e o digest não autenticam um host remoto.
+
+Próximo: ligação à confirmação real do BIM, sem fila duplicada; CAIN somente após validar o host.

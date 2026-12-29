@@ -1,11 +1,15 @@
 # EXEGESE — Interpretador Universal de Comandos
 
-**Versão candidata:** 0.1.0-d24.candidate.1 · 29/12/2026  
+**Versão candidata:** 0.1.0-d25.candidate.1 · 29/12/2026  
 **Direção:** Douglas Corrêa Cavasso  
-**Estado:** candidato D24, painéis desktop ligados aos motores; ensaio Windows aprovado, não homologado.
+**Estado:** candidato D25, entrega local do Gerente validada em bancada; não instalado ou homologado.
 
 EXEGESE transforma intenções humanas, solicitações do BIM e tarefas do ÍMPETO em contratos de ação tipados, explícitos, verificáveis e independentes de sistema operacional. Ele compreende e prepara; não executa nem escolhe os objetivos globais.
 
+- [Arquitetura D25 em Word](documentos/ARQUITETURA-D25.docx)
+- [Fluxo lógico D25](documentos/ARQUITETURA-LOGICA-D25.md)
+- [Verificação D25](documentos/VERIFICACAO-D25.md)
+- [Perfil D25](contratos/PERFIL-D25.md)
 - [Arquitetura D24 em Word](documentos/ARQUITETURA-D24.docx)
 - [Telas operacionais D24](documentos/TELAS-D24.md)
 - [Fluxo lógico D24](documentos/ARQUITETURA-LOGICA-D24.md)
