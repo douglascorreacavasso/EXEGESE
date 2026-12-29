@@ -1,0 +1,25 @@
+digraph D22 {
+ graph [rankdir=TB,bgcolor="white",pad=.08,nodesep=.20,ranksep=.18];
+ node [shape=box,style="rounded,filled",fillcolor="#eef4fa",color="#275477",fontname="DejaVu Sans",fontsize=13,margin=".10,.05"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#52677b",arrowsize=.65];
+ a [label="Critérios + catálogo efetivo"];
+ b [label="Diagnóstico e prévia sem efeito"];
+ c [label="Aprovação do DAG no ÍMPETO?",shape=diamond,fillcolor="#fff2cd"];
+ d [label="Não: sem despacho",fillcolor="#fce8e6"];
+ e [label="Sim: traduzir tarefa pronta"];
+ f [label="Guardar contrato canônico por tarefa"];
+ g [label="Coordenador perdeu recibo?",shape=diamond,fillcolor="#fff2cd"];
+ h [label="Sim: usar comando persistido\nsem nova tradução"];
+ i [label="Não: aguardar prova/novo passo",fillcolor="#fce8e6"];
+ j [label="Traduzir apenas 4–8; total 8",fillcolor="#e0f2e7"];
+ a -> b;
+ b -> c;
+ c -> d [label="Não"];
+ c -> e [label="Sim"];
+ e -> f;
+ f -> g;
+ g -> h [label="Sim"];
+ g -> i [label="Não"];
+ h -> j [label="Após lookup"];
+ i -> j [label="Após prova"];
+}

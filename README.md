@@ -1,14 +1,18 @@
 # EXEGESE — Interpretador Universal de Comandos
 
-**Versão candidata:** 0.1.0-d21.candidate.1 · 29/12/2026  
+**Versão candidata:** 0.1.0-d22.candidate.1 · 29/12/2026  
 **Direção:** Douglas Corrêa Cavasso  
-**Estado:** candidato D21 funcional em laboratório Linux, com aprendizado especializado e processos separados; não homologado.
+**Estado:** candidato D22, laboratórios POSIX e Windows aprovados; não homologado.
 
 EXEGESE transforma intenções humanas, solicitações do BIM e tarefas do ÍMPETO em contratos de ação tipados, explícitos, verificáveis e independentes de sistema operacional. Ele compreende e prepara; não executa nem escolhe os objetivos globais.
 
 - [Arquitetura e requisitos](documentos/ARQUITETURA.md)
 - [Plano e testes](documentos/PLANO-DE-DESENVOLVIMENTO.md)
 - [Integração entre os três programas](documentos/INTEGRACAO-TRIADE.md)
+- [Retomada da tríade D22 em Word](documentos/ARQUITETURA-D22.docx)
+- [Arquitetura lógica D22](documentos/ARQUITETURA-LOGICA-D22.md)
+- [Perfil D22](contratos/PERFIL-D22.md)
+- [Verificação D22](documentos/VERIFICACAO-D22.md)
 - [Compatibilidade Windows D21 em Word](documentos/ARQUITETURA-D21.docx)
 - [Arquitetura lógica D21](documentos/ARQUITETURA-LOGICA-D21.md)
 - [Perfil D21](contratos/PERFIL-D21.md)

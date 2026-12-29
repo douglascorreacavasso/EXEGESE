@@ -1,0 +1,21 @@
+flowchart TD
+    a["Critérios + catálogo efetivo"]
+    b["Diagnóstico e prévia sem efeito"]
+    c["Aprovação do DAG no ÍMPETO?"]
+    d["Não: sem despacho"]
+    e["Sim: traduzir tarefa pronta"]
+    f["Guardar contrato canônico por tarefa"]
+    g["Coordenador perdeu recibo?"]
+    h["Sim: usar comando persistido<br/>sem nova tradução"]
+    i["Não: aguardar prova/novo passo"]
+    j["Traduzir apenas 4–8; total 8"]
+    a --> b
+    b --> c
+    c -->|Não| d
+    c -->|Sim| e
+    e --> f
+    f --> g
+    g -->|Sim| h
+    g -->|Não| i
+    h -->|Após lookup| j
+    i -->|Após prova| j
