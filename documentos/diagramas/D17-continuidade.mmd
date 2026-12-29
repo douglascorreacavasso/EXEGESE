@@ -1,0 +1,14 @@
+flowchart TB
+  a["Envelope correlacionado<br/>+ configuração local"]
+  b{"Política e operação<br/>permitidas?"}
+  c{"Trabalhador / recurso<br/>disponível?"}
+  d["Resposta denied<br/>sem dados"]
+  e["Resposta unavailable<br/>sem dados"]
+  f["Traduzir / consultar journal<br/>de interpretação"]
+  g["Resposta ok correlacionada<br/>ou erro de contrato"]
+  a --> b
+  b -->|não| d
+  b -->|sim| c
+  c -->|não| e
+  c -->|sim| f
+  f --> g

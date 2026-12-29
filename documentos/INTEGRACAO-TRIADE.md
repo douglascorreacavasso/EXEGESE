@@ -180,3 +180,9 @@ A memória de aliases podia aceitar uma prova com hash autoconsistente, porém c
 Diagnosticar critérios incompatíveis e recusar prévias estáticas impossíveis sem modificar a missão nem adivinhar valores.
 
 [Word com desenhos](ARQUITETURA-D16.docx), [arquitetura lógica](ARQUITETURA-LOGICA-D16.md), [evidência](VERIFICACAO-D16.md). Sem ampliar capacidades; maquetes D14 e provas D15 preservadas.
+
+## D17 — continuidade e recuperação
+
+Classificar acesso indisponível de infraestrutura sem confundir com recusa de política, preservando comando canônico e diagnóstico D16.
+
+[Word com desenhos](ARQUITETURA-D17.docx), [arquitetura lógica](ARQUITETURA-LOGICA-D17.md), [evidência](VERIFICACAO-D17.md). Maquetes e arquitetura D14–D16 preservadas, sem extensão de capacidades.

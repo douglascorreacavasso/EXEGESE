@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.15",nodesep="0.32",ranksep="0.40"];
+node [shape=box,style="rounded,filled",fillcolor="#edf4f8",color="#384d60",penwidth=1.2,fontname="DejaVu Sans",fontsize=14,margin="0.14,0.10"];
+edge [color="#395266",fontname="DejaVu Sans",fontsize=11,arrowsize=0.75];
+a [label="Envelope correlacionado\n+ configuração local",shape=box];
+b [label="Política e operação\npermitidas?",shape=diamond];
+c [label="Trabalhador / recurso\ndisponível?",shape=diamond];
+d [label="Resposta denied\nsem dados",shape=box];
+e [label="Resposta unavailable\nsem dados",shape=box];
+f [label="Traduzir / consultar journal\nde interpretação",shape=box];
+g [label="Resposta ok correlacionada\nou erro de contrato",shape=box];
+a -> b [label=""];
+b -> d [label="não"];
+b -> c [label="sim"];
+c -> e [label="não"];
+c -> f [label="sim"];
+f -> g [label=""];
+}

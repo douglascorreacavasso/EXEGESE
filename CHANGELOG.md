@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.1.0-d17.candidate.1 — 28/12/2026
+
+- Classificar acesso indisponível de infraestrutura sem confundir com recusa de política, preservando comando canônico e diagnóstico D16.
+- 22 novos casos na tríade; sem nova capacidade, estado, schema, banco ou tela. Word D17 com desenhos e fontes DOT/Mermaid.
+
 ## 0.1.0-d16.candidate.1 — 28/12/2026
 
 - Diagnosticar critérios incompatíveis e recusar prévias estáticas impossíveis sem modificar a missão nem adivinhar valores.
