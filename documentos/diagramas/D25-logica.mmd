@@ -1,9 +1,9 @@
 flowchart TD
-A[Evento admitido pelo ÍMPETO] --> B[Missão tipada e catálogo]
-B --> C{Diagnóstico pronto?}
-C -- Não --> N[Recusa / esclarecimento]
-C -- Sim --> D[Prévia sem efeito]
-D --> E[ÍMPETO autoriza tarefa]
+A[Missão tipada e catálogo] --> B{Diagnóstico pronto?}
+B -- Não --> N[Recusa / esclarecimento]
+B -- Sim --> C[Prévia sem efeito]
+C --> D[Host registra e aprova proposta]
+D --> E[ÍMPETO admite evento]
 E --> F[Tradução tipada]
 F --> G[Executor valida e executa]
 G --> H[Recibo retorna ao ÍMPETO]

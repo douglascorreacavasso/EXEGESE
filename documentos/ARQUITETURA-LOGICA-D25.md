@@ -2,13 +2,13 @@
 
 29/12/2026. Candidato 0.1.0-d25.candidate.1.
 
-A ficha do BIM não se torna um comando do Executor. Depois de o ÍMPETO admitir o evento associado à missão tipada, o EXEGESE conserva seu diagnóstico, prévia sem efeito e tradução determinística do critério à capacidade medida. O intérprete não recebe autorização do texto do Gerente e não passa campos livres como comandos.
+A ficha do BIM não se torna um comando do Executor. Na bancada, o EXEGESE diagnostica a missão tipada e produz prévia sem efeito antes de o host registrar e aprovar a proposta. Após o ÍMPETO admitir o evento associado à missão, o intérprete converte o critério em contrato tipado compatível com o catálogo medido. Não recebe autoridade do texto do Gerente.
 
 | Fronteira | Regra |
 |---|---|
-| Entrada | Missão e critério já aprovados, catálogo de capacidades. |
-| Validação | Diagnóstico e prévia existentes; sem persistir a prévia. |
-| Conversão | translate recebe tarefa e dependências; produz contrato tipado. |
+| Entrada | Missão, critérios e catálogo de capacidades. |
+| Validação | Diagnóstico e prévia antes da aprovação da proposta; não persistem a prévia. |
+| Conversão | Após admissão, translate recebe tarefa e dependências; produz contrato tipado. |
 | Persistência | Uma interpretação por tarefa; journal independente. |
 | Recusa | Ambiguidade, capacidade ausente, escopo divergente; sem ampliar efeito. |
 
