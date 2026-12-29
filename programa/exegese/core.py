@@ -61,6 +61,9 @@ def interpret(mission, task_id, instruction, depends_on=(), *, executor_catalog=
              'contar ocorrências de "TEXTO" em NOME', "contar linhas de NOME", "contar palavras de NOME", "medir texto de NOME"))
     if cap not in available(mission, executor_catalog):
         raise PermissionError("capacidade/efeito fora da missão")
+    if (not isinstance(depends_on, (list, tuple)) or len(depends_on) > 32
+            or not all(isinstance(d, str) for d in depends_on)):
+        raise ValueError("dependências exigem lista ou tupla de IDs")
     deps = list(depends_on)
     if task_id in deps or len(set(deps)) != len(deps):
         raise ValueError("dependência própria ou duplicada")

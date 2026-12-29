@@ -2,6 +2,7 @@
 import sqlite3
 from .core import Interpreter,interpret,ClarificationRequired
 from .protocolo import canonical,digest,validate
+from .proof import verified_observation
 
 def partition(m):
     validate("mission",m);s=m["scope"];return digest([s["receptor_id"],s["project_id"],s["scope_ref"]])
@@ -14,7 +15,7 @@ def alias_key(text):
 class LearningInterpreter:
     def __init__(self,db_path,learning_db,*,executor_catalog=None):
         self.base=Interpreter(db_path,executor_catalog=executor_catalog)
-        self.catalog=executor_catalog
+        self.catalog=self.base.catalog
         self.db=sqlite3.connect(learning_db)
         self.db.execute("""CREATE TABLE IF NOT EXISTS aliases (space TEXT NOT NULL,alias TEXT NOT NULL,instruction TEXT NOT NULL,proof TEXT NOT NULL,PRIMARY KEY(space,alias))""")
         self.db.commit()
@@ -29,13 +30,10 @@ class LearningInterpreter:
         except ClarificationRequired:pass
         else:raise ValueError("não substituir expressão existente")
         expected=interpret(mission,command["task_id"],instruction,command["depends_on"],executor_catalog=self.catalog)
-        validate("result",receipt)
-        if (canonical(expected)!=canonical(command) or receipt["fixture"] or receipt["status"]!="succeeded"
-            or any(receipt[k]!=command[k] for k in ("scope","mission_id","task_id","command_id"))
-            or receipt["command_sha256"]!=digest(command)
-            or not isinstance(evidence,dict) or receipt["verification"]["evidence_sha256"]!=digest(evidence)
-            or receipt["verification"]["checks"]!=[{"predicate_id":command["verifier"],"passed":True,"evidence_ref":"sha256:"+digest(evidence)}]):
-            raise ValueError("correção sem recibo comprovado")
+        # Um hash autoconsistente não basta: a prova deve ter a forma e
+        # o conteúdo esperados para este comando, sem provar a meta global.
+        if canonical(expected)!=canonical(command) or not verified_observation(command,receipt,evidence):
+            raise ValueError("correção sem observação comprovada")
         with self.db:
             prior=self.db.execute("SELECT instruction FROM aliases WHERE space=? AND alias=?",(partition(mission),key)).fetchone()
             if prior is not None and prior[0]!=instruction:raise ValueError("alias anterior conflitante")
