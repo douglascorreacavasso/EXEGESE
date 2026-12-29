@@ -35,9 +35,12 @@ class LearningInterpreter:
         if canonical(expected)!=canonical(command) or not verified_observation(command,receipt,evidence):
             raise ValueError("correção sem observação comprovada")
         with self.db:
-            prior=self.db.execute("SELECT instruction FROM aliases WHERE space=? AND alias=?",(partition(mission),key)).fetchone()
-            if prior is not None and prior[0]!=instruction:raise ValueError("alias anterior conflitante")
-            self.db.execute("INSERT OR IGNORE INTO aliases VALUES(?,?,?,?)",(partition(mission),key,instruction,digest(receipt)))
+            # O INSERT adquire a escrita; conferir o vencedor persistido
+            # na mesma transação, nunca confirmar uma escrita ignorada.
+            space=partition(mission)
+            self.db.execute("INSERT OR IGNORE INTO aliases VALUES(?,?,?,?)",(space,key,instruction,digest(receipt)))
+            stored=self.db.execute("SELECT instruction FROM aliases WHERE space=? AND alias=?",(space,key)).fetchone()
+            if stored != (instruction,):raise ValueError("alias anterior conflitante")
 
     def translate(self,mission,task_id,instruction,depends_on=()):
         try:return self.base.translate(mission,task_id,instruction,depends_on)

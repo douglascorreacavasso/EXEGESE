@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.15",nodesep="0.32",ranksep="0.40"];
+node [shape=box,style="rounded,filled",fillcolor="#edf4f8",color="#384d60",penwidth=1.2,fontname="DejaVu Sans",fontsize=14,margin="0.14,0.10"];
+edge [color="#395266",fontname="DejaVu Sans",fontsize=11,arrowsize=0.75];
+a [label="Ensino explicitamente confirmado\n+ prova validada",shape=box];
+b [label="INSERT OR IGNORE\nna transação existente",shape=box];
+c [label="Ler instrução vencedora\nna mesma transação",shape=box];
+d [label="Instrução persistida = solicitada?",shape=diamond];
+e [label="Commit: manter prova original\nse alias já existia",shape=box];
+f [label="ValueError; rollback\nnão confirmar aprendizado",shape=box];
+a -> b [label=""];
+b -> c [label=""];
+c -> d [label=""];
+d -> e [label="sim"];
+d -> f [label="não"];
+}

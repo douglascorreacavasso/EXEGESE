@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.1.0-d18.candidate.1 — 28/12/2026
+
+- Verificar o vencedor persistido após INSERT OR IGNORE, na mesma transação, para impedir falsa confirmação de aprendizado por conflito.
+- 16 novos casos na tríade; sem nova capacidade, schema, banco ou tela. Word D18 com desenhos e fontes DOT/Mermaid.
+
 ## 0.1.0-d17.candidate.1 — 28/12/2026
 
 - Classificar acesso indisponível de infraestrutura sem confundir com recusa de política, preservando comando canônico e diagnóstico D16.
