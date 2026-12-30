@@ -1,0 +1,19 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.1,nodesep=.21,ranksep=.32];
+node [shape=box,style="rounded,filled",fillcolor="#e9f2fb",color="#526b83",fontname="DejaVu Sans",fontsize=11,margin=".12,.09"];
+edge [color="#526b83",arrowsize=.7];
+root [label="EXEGESE — janela desktop",fillcolor="#b4a0f6"];
+t1 [label="Mesa de interpretação\nValidar prévia; copiar contrato"];
+root -> t1;
+t2 [label="Comandos e referências\nConsultar catálogo e diagnóstico"];
+root -> t2;
+t3 [label="Histórico\nAtualizar; selecionar registro"];
+root -> t3;
+{rank=same; t1;t2;t3;}
+model [label="desktop.py
+Modelo de apresentação",fillcolor="#d8e8f5"];
+t1 -> model;t2 -> model;t3 -> model;
+motor [label="Relatórios / API do próprio motor
+Sem autoridade nova",fillcolor="#d9f3e5"];
+model -> motor;
+}

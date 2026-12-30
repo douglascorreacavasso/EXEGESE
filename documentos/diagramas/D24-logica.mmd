@@ -1,0 +1,19 @@
+flowchart TD
+a["Missão + catálogo local"]
+b["Entrada da tarefa<br/>ID + instrução"]
+c["interpret / available<br/>validação de contrato"]
+d{"Prévia válida?"}
+e["Mostrar contrato<br/>permitir copiar"]
+f["Recusar + limpar<br/>contrato anterior"]
+g["Journal de interpretação<br/>mode=ro"]
+h{"Verificar digest, escopo e ID"}
+i["Exibir histórico<br/>sem ensinar / despachar"]
+a --> b
+b --> c
+c --> d
+d -->|Sim| e
+d -->|Não| f
+a -->|Histórico| g
+g --> h
+h -->|Válido| i
+h -->|Divergente| f

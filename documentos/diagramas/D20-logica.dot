@@ -1,0 +1,17 @@
+digraph D20 {
+ graph [rankdir=TB,bgcolor="white",pad=.12,nodesep=.30,ranksep=.32];
+ node [shape=box,style="rounded,filled",fillcolor="#eef4fa",color="#275477",fontname="DejaVu Sans",fontsize=14,margin=".16,.09"];
+ edge [fontname="DejaVu Sans",fontsize=12,color="#52677b",arrowsize=.7];
+ a [label="Envelope válido e correlacionado"];
+ b [label="Traduzir e validar comando"];
+ d [label="Classificar resultado",shape=diamond,fillcolor="#fff2cd"];
+ e [label="invalid: argumento inválido\nSem dados",fillcolor="#fce8e6"];
+ f [label="clarify / denied\nAmbiguidade ou recusa",fillcolor="#fce8e6"];
+ g [label="unavailable\nFalha de recurso/serviço",fillcolor="#fff2cd"];
+ h [label="ok: contrato tipado\nPersistência na tradução",fillcolor="#e0f2e7"];
+ a -> b -> d;
+ d -> e; d -> f; d -> g; d -> h;
+ {rank=same; e; f}
+ {rank=same; g; h}
+ e -> g [style=invis,weight=9]; f -> h [style=invis,weight=9];
+}

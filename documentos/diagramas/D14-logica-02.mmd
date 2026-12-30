@@ -1,0 +1,16 @@
+flowchart TB
+  a["BIM / pessoa / Gerente<br/>Objetivo + autorização"]
+  b["ÍMPETO<br/>Missão, DAG, próxima ação"]
+  c["EXEGESE<br/>Comando tipado ou dúvida"]
+  d["Executor Universal<br/>Política, adaptador, execução"]
+  e["Recibo + evidência<br/>correlacionados"]
+  f["ÍMPETO<br/>Critério, progresso, próxima ação"]
+  g["CAIN<br/>Alternativas — sem autoridade"]
+  a -->|objetivo| b
+  b -->|tarefa| c
+  c -->|contrato via ÍMPETO| d
+  c -->|dúvida| b
+  d -->|prova| e
+  e -->|verificar| f
+  f -->|continuar se necessário| b
+  g -->|sugestão| b

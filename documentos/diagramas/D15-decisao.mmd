@@ -1,0 +1,18 @@
+flowchart TB
+  a["Ensinar alias / traduzir"]
+  b["Dependências tipadas<br/>e catálogo válido?"]
+  c["Traduzir ou recompilar<br/>comando exato"]
+  d["Tipo de solicitação?"]
+  e["Prova correlacionada<br/>e observação coerente?"]
+  f["Persistir alias<br/>sem conceder autoridade"]
+  g["Emitir comando tipado<br/>sem execução"]
+  h["Recusar / esclarecer<br/>sem novo aprendizado"]
+  a --> b
+  b -->|sim| c
+  b -->|não| h
+  c --> d
+  d -->|ensino confirmado| e
+  d -->|tradução normal| g
+  d -->|ensino não confirmado| h
+  e -->|sim| f
+  e -->|não| h

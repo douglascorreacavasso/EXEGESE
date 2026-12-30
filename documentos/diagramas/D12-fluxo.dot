@@ -1,0 +1,4 @@
+digraph D12 { graph [bgcolor="white", rankdir=TB, pad=0.14,nodesep=0.27,ranksep=0.32,dpi=170]; node [shape=box,style="rounded,filled",fillcolor="#EAF2F6",color="#647F8D",fontname="DejaVu Sans",fontsize=13]; edge [color="#647F8D",fontname="DejaVu Sans",fontsize=10]; a[label="Duas missões + consulta"]; b[label="Provas e escopo válidos?",shape=diamond,fillcolor="#FFF1CE"]; c[label="Recusar",fillcolor="#F7DFDF"]; d[label="Validar escolha, se fornecida",shape=diamond,fillcolor="#FFF1CE"]; e[label="Nome anterior unívoco
+ou escolha explícita?",shape=diamond,fillcolor="#FFF1CE"]; f[label="Esclarecer ou ausente anterior"]; g[label="Comparar nome na nova listagem"]; h[label="Confirmado / ausente
+mudança / ambíguo",fillcolor="#DDF2E5"]; i[label="Retorno informativo
+sem autoridade"]; a->b; b->c[label="não"]; b->d[label="sim"]; d->e[label="válida / ausente"]; d->c[label="inválida"]; e->f[label="não"]; e->g[label="sim"]; g->h; f->i; h->i;}

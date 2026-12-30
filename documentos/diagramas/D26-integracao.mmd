@@ -1,0 +1,13 @@
+flowchart TD
+  A[Operador local provisiona sessão]
+  B[BIM / Gerente revisão + confirmação]
+  C[ÍMPETO / D12 evento + reservas]
+  D[EXEGESE contrato]
+  E[Executor Universal recibo]
+  F[BIM: consulta de estado]
+  A --> B
+  B -- sinal --> C
+  C -- tarefa --> D
+  D --> E
+  E -- prova --> C
+  C -- estado --> F

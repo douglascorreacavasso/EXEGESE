@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.18", nodesep="0.40", ranksep="0.42", fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fillcolor="#edf4f8", color="#384d60", penwidth=1.3,fontname="DejaVu Sans",fontsize=14,margin="0.18,0.12"];
+edge [color="#395266", fontname="DejaVu Sans",fontsize=10, arrowsize=0.75];
+a [label="Ensinar alias / traduzir",shape=box];
+b [label="Dependências tipadas\ne catálogo válido?",shape=diamond];
+c [label="Traduzir ou recompilar\ncomando exato",shape=box];
+d [label="Tipo de solicitação?",shape=diamond];
+e [label="Prova correlacionada\ne observação coerente?",shape=diamond];
+f [label="Persistir alias\nsem conceder autoridade",shape=box];
+g [label="Emitir comando tipado\nsem execução",shape=box];
+h [label="Recusar / esclarecer\nsem novo aprendizado",shape=box];
+a -> b [label=""];
+b -> c [label="sim"];
+b -> h [label="não"];
+c -> d [label=""];
+d -> e [label="ensino confirmado"];
+d -> g [label="tradução normal"];
+d -> h [label="ensino não confirmado"];
+e -> f [label="sim"];
+e -> h [label="não"];
+}

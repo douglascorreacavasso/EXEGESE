@@ -1,0 +1,5 @@
+digraph D12 { graph [bgcolor="white", rankdir=TB, pad=0.14,nodesep=0.27,ranksep=0.32,dpi=170]; node [shape=box,style="rounded,filled",fillcolor="#EAF2F6",color="#647F8D",fontname="DejaVu Sans",fontsize=13]; edge [color="#647F8D",fontname="DejaVu Sans",fontsize=10]; a[label="Journal missão anterior",shape=cylinder]; b[label="Journal nova missão",shape=cylinder]; c[label="Operador
+consulta / escolha explícita"]; d[label="Gateway ÍMPETO
+mesmo escopo, IDs diferentes"]; e[label="EXEGESE
+revalidação de provas"]; f[label="Comparação de nomes e hashes"]; g[label="Estado + candidatos
+authority = false",fillcolor="#DDF2E5"]; a->d; b->d; c->d; d->e; e->f; f->g; {rank=same;a;b;c};}

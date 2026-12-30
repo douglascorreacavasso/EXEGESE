@@ -1,0 +1,19 @@
+digraph G { graph [bgcolor="white",rankdir=TB,pad=0.16,nodesep=0.28,ranksep=0.25,dpi=170]; node [shape=box,style="rounded,filled",fillcolor="#EAF2FA",color="#315677",fontname="DejaVu Sans",fontsize=12,margin="0.14,0.09"]; edge [color="#315677",fontname="DejaVu Sans",fontsize=10,arrowsize=0.7];
+A [label="Missão tipada e\ncatálogo medido"];
+B [label="Diagnóstico pronto?",shape=diamond,fillcolor="#FFF0CD"];
+N [label="Recusa / esclarecimento",fillcolor="#FBE7E7"];
+C [label="Prévia sem efeito"];
+D [label="Host registra e\naprova proposta"];
+E [label="ÍMPETO admite evento\ne autoriza tarefa"];
+F [label="Tradução tipada"];
+G [label="Executor valida\ne executa"];
+H [label="Recibo ao ÍMPETO"];
+A -> B [label=""];
+B -> N [label="Não"];
+B -> C [label="Sim"];
+C -> D [label=""];
+D -> E [label=""];
+E -> F [label=""];
+F -> G [label=""];
+G -> H [label=""];
+}

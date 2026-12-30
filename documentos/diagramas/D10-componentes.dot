@@ -1,0 +1,15 @@
+digraph G {
+graph [bgcolor="white",rankdir=TB,pad="0.14",nodesep="0.24",ranksep="0.36",dpi=190];
+node [shape=box,style="rounded,filled",fillcolor="#EAF2F6",color="#647F8D",fontname="DejaVu Sans",fontsize=13,margin="0.13,0.08"];
+edge [color="#647F8D",fontname="DejaVu Sans",fontsize=10,arrowsize=0.65];
+B [label="ÍMPETO / operador\nmissão e catálogo"];
+W [label="worker.py\nenvelope correlacionado"];
+C [label="clarification.py\ndiagnóstico de campos"];
+S [label="seed_choices\níndices existentes",fillcolor="#DDF2E5"];
+O [label="objective.py / dag.py\nnovas famílias e DAG"];
+G [label="core.py\ngramática e catálogo"];
+R [label="Operador escolhe seed",fillcolor="#FFF1CE"];
+A [label="ÍMPETO\ngate autorizado"];
+B -> W; W -> C; W -> S; S -> R; C -> R [label="lacunas"]; R -> O [label="seed_index"]; W -> O [label="consulta"]; O -> G; O -> A;
+{rank=same; C; S} {rank=same; G; A}
+}

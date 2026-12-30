@@ -1,0 +1,21 @@
+# Perfil D4 — comunicação local e experiência independente
+
+Complemento ao contrato D0–D3. Os três schemas estruturais 1.0.0 e seu MANIFEST.json são preservados byte a byte; wire.schema.json e MANIFEST-D4.json são novos, iguais nos três repos.
+
+## Transporte de laboratório e envelope
+
+Um processo por solicitação (subprocesso Python com módulo fixo), stdin JSON UTF-8 e stdout JSON UTF-8. Não usa rede, pickle, shell/output de modelo como código, portas abertas ou acesso a conta externa. Operador configura separadamente arquivo JSON de cada worker. EXEGESE: {mission,db,catalog}. Executor: {mission,db,root}. Configuração do Executor é a fonte local de autoridade; request passa só command ou argumentos, nunca raiz/DB/autorizações. A missão é validada estruturalmente e hash comparado; o Executor faz seu próprio check do comando.
+
+`rpc.request`: schema_version, kind, request_id (UUID hex), mission_sha256, service, operation, arguments. Services exegese/executor. EXEGESE permite catalog e translate; Executor permite catalog, execute e lookup. `rpc.response`: mesma correlação + request_sha256, status ok/denied/clarify/invalid/unavailable e data. Erro tem data vazia. JSON Schema fechado; limite 256 KiB, duplicidade de chave rejeitada, canonicalização sem NaN. Cliente valida envelope, identidade e hash, comando e recibo D0. Recibo só comprova critério após verificação do ÍMPETO. Lookup não repete ação. Timeout do processo produz ausência de confirmação e usa journal D2, apenas para leitura idempotente.
+
+Python local executa com -I e caminho de pacote explicitamente escolhido; subprocesso sem shell. Processos e configuração são confiáveis/locais, não sandbox de SO, criptografia de identidade de origem ou ACL externa. Hash vincula conteúdo, não assinatura. Limite aplicado antes de envio e após captura de saída do worker conhecido; não é limitação de memória para código de worker hostil. Prazo por worker até 60 s, lease e prazo de missão cooperativos do D2. Não oferece serviço remoto, descoberta internacional ou Windows comprovado.
+
+## Propostas e feedback por receptor
+
+`proposal.request`: request_id, mission_sha256, goal_sha256, candidates (nomes simples previamente observados). `proposal.response`: correlação + request_sha256, ranking, permutação integral exata. Nenhuma proposta concede autorização ou cria caminho. Callback opcional local recebe envelope; ordinal externo inválido ou indisponível cai para ordem lexical. Quando experiência contextual já existe, utiliza score interno, sem chamada ao fornecedor. Testes usam callback controlado, não CAIN real. Portas propostas para CAIN/MÉTIS e BIM/Gerente não usam as APIs desses projetos automaticamente.
+
+`experience.feedback`: partition_sha256, mission_key, task_id, goal_sha256, candidate_sha256, command_sha256, evidence_sha256, matched. Captura local lê apenas dados já registrados no journal do próprio ÍMPETO, revalida missão e comando, recibo e evidência de cada observação SHA-256 bem-sucedida e compara hash com alvo. Não aprende de falha indeterminada, skipped ou proposta não executada. Chave (mission_key,task_id) única; replay não altera contagem, conflito é erro. Registros são hashes e booleanos; sem texto nem nome bruto no banco de experiência. Hash de nome não é anonimização criptográfica (nomes de baixa entropia podem ser adivinhados).
+
+Partição de contexto = SHA-256 canônico de receptor_id, project_id, scope_ref, com meta por digest separado. Authorization_ref pode mudar entre missões, nunca é transferido; cada missão passa pelas próprias autorizações. Os bancos ÍMPETO, experiência, EXEGESE e Executor permanecem fisicamente distintos no laboratório. EXEGESE e Executor ainda não treinam modelos: suas bases guardam interpretação/recibo. Não compartilhar banco, pesos ou aprendizado.
+
+Ranking tabular: candidatos com hits+1 sobre observações+2, score de Laplace, desempate lexical. Experiência incompleta e histórica; prioriza somente opções novamente observadas, não comprova presente nem implica objetivo alcançado. Mudança de arquivo exige novo recibo; aprendizagem se limita ao digest/metadados do candidato nesse escopo. Sem aprendizado neural, diversidade de treino, generalização de estratégia ou medida de eficácia ampla. Uso opt-in via ExperienceBook.run; não acionar sem autorização da missão.

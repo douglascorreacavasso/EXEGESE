@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tríade D4 — envelopes isolados",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "kind": {
+          "const": "rpc.request"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "mission_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "service": {
+          "enum": [
+            "exegese",
+            "executor"
+          ]
+        },
+        "operation": {
+          "enum": [
+            "catalog",
+            "translate",
+            "execute",
+            "lookup"
+          ]
+        },
+        "arguments": {
+          "type": "object",
+          "maxProperties": 12
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "request_id",
+        "mission_sha256",
+        "service",
+        "operation",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "kind": {
+          "const": "rpc.response"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "mission_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "service": {
+          "enum": [
+            "exegese",
+            "executor"
+          ]
+        },
+        "operation": {
+          "enum": [
+            "catalog",
+            "translate",
+            "execute",
+            "lookup"
+          ]
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "denied",
+            "clarify",
+            "invalid",
+            "unavailable"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "maxProperties": 12
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "request_id",
+        "mission_sha256",
+        "request_sha256",
+        "service",
+        "operation",
+        "status",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "kind": {
+          "const": "proposal.request"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "mission_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "goal_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "candidates": {
+          "type": "array",
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "request_id",
+        "mission_sha256",
+        "goal_sha256",
+        "candidates"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "kind": {
+          "const": "proposal.response"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "mission_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ranking": {
+          "type": "array",
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "request_id",
+        "mission_sha256",
+        "request_sha256",
+        "ranking"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "kind": {
+          "const": "experience.feedback"
+        },
+        "partition_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "mission_key": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^task-[0-9]{3}$"
+        },
+        "goal_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "candidate_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "command_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "matched": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "partition_sha256",
+        "mission_key",
+        "task_id",
+        "goal_sha256",
+        "candidate_sha256",
+        "command_sha256",
+        "evidence_sha256",
+        "matched"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

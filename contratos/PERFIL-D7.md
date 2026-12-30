@@ -1,0 +1,23 @@
+# Perfil D7 — carteira de missões, DAG proposto e replanejamento contextual
+
+Schemas D0 1.0.0 e wire D4 preservados. Recursos locais opcionais; cada missão conserva escopo, autorização, orçamento, journal, lease e verificadores.
+
+## ÍMPETO
+- Portfolio: banco SQLite separado, registro da lista imutável e explícita de 1..16 missões, chave derivada de escopo+mission_id (sem duplicatas); cada missão passa pelo planejador e mantém configuração de serviços própria. A lista não cria autorizações. O callback local confiável recebe exclusivamente a missão da vez e fornece interpret/execute/lookup, não é RPC nem chamada arbitrária por texto. O parâmetro local opcional replan_for(missão) fornece um callback de ordenação da cauda por missão, sem mudar escopo.
+- Ativação exige approved=True; nova ativação da carteira iniciada exige resume=True. Escalonamento round-robin: cursor e ticks persistidos, quantum de 1..8 passos, max_ticks 1..1024 por ativação. Cada missão mantém prazo de parede e orçamento originais; tempo de espera não suspende seu prazo. Trabalho em sequência, não execução paralela. SQLite serializa um tick por vez; lease/journal do motor impedem novo efeito duplicado. Queda antes de commit do cursor pode repetir a escolha da missão, não o efeito já confirmado. Não há transação distribuída entre bancos.
+- Se a fábrica local de serviços estiver temporariamente indisponível (ConnectionError, TimeoutError, SQLite OperationalError), marca missão adiada, continua outras e não reconsulta a mesma nesta ativação. Erros de configuração/permissão não são convertidos em sucesso. A retomada explícita pode tentar novamente. Estados: completed somente se todas as missões completarem, closed_incomplete quando todas terminais e alguma não completa, paused se restar trabalho.
+- Gate register_proposal(..., approved=True): somente metas estáticas e até 16 comandos; exige exatamente os IDs produzidos pelos critérios autorizados, verifica cada comando (escopo, capability, entradas, verificador, dependências, prazo e efeito) e valida DAG sem ciclos. Persiste apenas as dependências no plano; comandos serão traduzidos/validados normalmente no despacho. Não aprova automaticamente proposta externa nem usa prévia como recibo.
+- Replanejamento entre ondas D6: callback opcional recebe APENAS cauda ainda não materializada do pool congelado. Aceita permutação exata, preserva prefixo/IDs; mudança de nomes ou erro mantém ordem anterior. Journal de propostas guarda cursor, fonte aceita/recusada e hash de ranking no mesmo commit da nova onda. Prazo, cancelamento e lease revalidados. ExperienceBook pode capturar a onda antes de consultar replan_provider por envelope D4; prioriza evidências e usa CAIN opt-in apenas se configurado. Teste D7 usa fornecedor determinístico de envelope, D6 mantém double HTTP do CAIN. Nenhum modelo CAIN/Ollama real.
+- Critério estático files.word_count.at_least {path,min_words} com mínimo 1..1048576, verificação de palavra, bytes e sha256.
+
+## EXEGESE
+- Prévia de DAG explícita (1..16 passos, até orçamento): lista {task_id,instruction,depends_on}; tradução normal de cada passo, dependências ordenadas, IDs únicos, referências existentes, sem ciclo. Nenhum comando retornado se falhar um passo. É uma proposta sem persistência ou execução, não infere tarefas.
+- Worker utiliza translate existente com {mode:"dag",steps:[...]}, retorna {commands:[...]}. LocalWorker.preview_dag confere correlação de missão/escopo, IDs e dependências. ÍMPETO deve ainda verificar critérios e aprovação. Prévia de sequência D6 preservada.
+- Gramática "contar palavras de NOME" / "conte as palavras de NOME"; catálogo files.word_count v1.0.0 read_only.
+
+## Executor
+- Sexta capacidade files.word_count: entrada {path}, evidência {path,words,bytes,sha256}. Palavras são segmentos separados por whitespace Unicode (split sem argumento); não é tokenização linguística. UTF-8 estrito, sem NUL, regular, sem links/hardlinks, máximo 1 MiB, duas observações e recibo idempotente. Política local e catálogo verificados independentemente. Adaptador POSIX 1.5.0; telemetria anterior preservada.
+- Windows: plano de adaptação por handles e testes negativos em documento dedicado do Executor. Sonda ainda recusa plataforma não homologada; teste de recusa usa simulação, não execução Windows. Não existe adaptador Windows funcional nesta edição.
+
+## Validação
+161 testes funcionais (21 novos; 40 EXEGESE, 41 Executor, 80 integração); três regressões D0. Linux/Python 3.12.16, sem PC físico, CI remoto, homologação Windows e integração real BIM/CAIN. Sem shell arbitrário, escrita nos alvos, rede remota ou autorização derivada de texto. Diagramas visuais incorporados em Word e fontes DOT versionadas.

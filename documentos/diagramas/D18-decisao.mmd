@@ -1,0 +1,12 @@
+flowchart TB
+  a["Ensino explicitamente confirmado<br/>+ prova validada"]
+  b["INSERT OR IGNORE<br/>na transação existente"]
+  c["Ler instrução vencedora<br/>na mesma transação"]
+  d{"Instrução persistida = solicitada?"}
+  e["Commit: manter prova original<br/>se alias já existia"]
+  f["ValueError; rollback<br/>não confirmar aprendizado"]
+  a --> b
+  b --> c
+  c --> d
+  d -->|sim| e
+  d -->|não| f

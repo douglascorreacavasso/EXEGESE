@@ -1,0 +1,14 @@
+flowchart TB
+  a["Texto + missão + catálogo"]
+  b["Entrada e gramática<br/>intenção / parâmetros"]
+  c["Resolução e diagnóstico<br/>referências + autorização"]
+  d["Compilador de contrato<br/>validação + identidade"]
+  e["Comando ou esclarecimento"]
+  f["SQLite isolado<br/>interpretação e aliases"]
+  a --> b
+  b --> c
+  c -->|se inequívoco| d
+  c -->|se faltar| e
+  d --> e
+  d -->|registrar| f
+  f -->|aliases aprovados| b

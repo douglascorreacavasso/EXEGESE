@@ -1,0 +1,14 @@
+flowchart TD
+    a["Objetivo + catálogo recebido"]
+    b["Interseção autorizada"]
+    c["Critério suportado?"]
+    d["Não: diagnóstico / recusa"]
+    e["Sim: contrato tipado 1.0.0"]
+    f["Prévia sem despacho"]
+    g["ÍMPETO aprova e registra"]
+    a --> b
+    b --> c
+    c -->|Não| d
+    c -->|Sim| e
+    e --> f
+    f --> g

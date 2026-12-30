@@ -1,0 +1,15 @@
+digraph G {
+graph [bgcolor="white",rankdir=TB,pad="0.14",nodesep="0.24",ranksep="0.36",dpi=190];
+node [shape=box,style="rounded,filled",fillcolor="#EAF2F6",color="#647F8D",fontname="DejaVu Sans",fontsize=13,margin="0.13,0.08"];
+edge [color="#647F8D",fontname="DejaVu Sans",fontsize=10,arrowsize=0.65];
+B [label="ÍMPETO / operador\nmissão e catálogo"];
+W [label="worker.py\nenvelope correlacionado"];
+C [label="clarification.py\ndiagnóstico de slots",fillcolor="#DDF2E5"];
+O [label="objective.py / dag.py\nprévia separada"];
+G [label="core.py\ngramática e catálogo"];
+R [label="Índices, códigos e campos\nsem comandos",fillcolor="#FFF1CE"];
+A [label="ÍMPETO: nova autorização\ne gate D8",fillcolor="#FFF1CE"];
+D [label="SQLite interpretações\ne aliases",shape=cylinder];
+B -> W; W -> C [label="diagnosticar"]; C -> G; C -> R; W -> O [label="prévia D8"]; O -> G; O -> A;
+R -> A [label="revisão humana"]; G -> D [label="tradução individual"]; {rank=same; C; O} {rank=same; R; G}
+}

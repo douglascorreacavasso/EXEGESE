@@ -1,0 +1,8 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.13",nodesep="0.28",ranksep="0.32",fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",fillcolor="#EAF2F5",color="#476675",fontname="DejaVu Sans",fontsize=12,margin="0.14,0.08"];
+edge [color="#476675",fontname="DejaVu Sans",fontsize=10,arrowsize=.7];
+
+  op[label="Missão autorizada\ncritérios estáticos"]; cv[label="objective.py\ncompilador de critérios",fillcolor="#D9EFE0"]; d[label="dag.py\nprévia e dependências"]; x[label="Gramática e catálogo"]; al[label="SQLite aliases\ntradução individual",shape=cylinder]; gate[label="ÍMPETO\ngate e aprovação",fillcolor="#FFF0D1"]; e[label="Executor\npolítica independente"]; st[label="SQLite interpretações",shape=cylinder];
+  op->cv; cv->d[label="instruções e IDs"];d->x[label="validar todas"];al->x[label="modo individual"];x->gate[label="prévia"];gate->e[label="despacho após aprovação"];x->st[label="tradução individual"];
+}
