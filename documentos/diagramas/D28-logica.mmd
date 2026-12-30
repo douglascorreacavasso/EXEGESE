@@ -1,0 +1,10 @@
+flowchart TD
+ A[Missão e tarefa] --> B[Catálogo e escopo]
+ B --> C{Contrato autorizado?}
+ C -->|Não| D[Recusar ou esclarecer]
+ C -->|Sim| E{Semente task-001?}
+ E -->|Sim| F[files.list limite 50]
+ E -->|Não| G[Leitura depende de task-001]
+ F --> H[Comando tipado e journal]
+ G --> H
+ H --> I[Executor selecionado localmente]
